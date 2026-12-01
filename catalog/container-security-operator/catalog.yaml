@@ -351,6 +351,9 @@ entries:
 - name: container-security-operator.v3.18.3
   replaces: container-security-operator.v3.18.2
   skipRange: '>=3.15.0 <3.18.3'
+- name: container-security-operator.v3.18.4
+  replaces: container-security-operator.v3.18.3
+  skipRange: '>=3.15.0 <3.18.4'
 name: stable-3.18
 package: container-security-operator
 schema: olm.channel
@@ -572,6 +575,13 @@ entries:
   replaces: container-security-operator.v3.9.25
   skipRange: '>=3.6.0 <3.9.26'
 name: stable-3.9
+package: container-security-operator
+schema: olm.channel
+---
+entries:
+- name: container-security-operator.v5.0.0
+  skipRange: '>=3.18.0 <5.0.0'
+name: stable-5.0
 package: container-security-operator
 schema: olm.channel
 ---
@@ -8190,6 +8200,84 @@ relatedImages:
   name: quay-container-security-rhel9-operator
 schema: olm.bundle
 ---
+image: registry.redhat.io/quay/quay-container-security-operator-bundle@sha256:5330deb0674d7666a17e0975bec6223701b53c25803bd78bae619bedc2808720
+name: container-security-operator.v3.18.4
+package: container-security-operator
+properties:
+- type: olm.gvk
+  value:
+    group: secscan.quay.redhat.com
+    kind: ImageManifestVuln
+    version: v1alpha1
+- type: olm.package
+  value:
+    packageName: container-security-operator
+    version: 3.18.4
+- type: olm.csv.metadata
+  value:
+    annotations:
+      capabilities: Full Lifecycle
+      categories: Security
+      containerImage: registry.redhat.io/quay/quay-container-security-rhel9-operator@sha256:18251e8f651a65a7dd131e00f226fbef938ef392d89bc673ce9e32b01e316f83
+      createdAt: '2020-04-13 00:00:00'
+      description: Identify image vulnerabilities in Kubernetes pods
+      features.operators.openshift.io/disconnected: 'false'
+      features.operators.openshift.io/fips-compliant: 'true'
+      features.operators.openshift.io/proxy-aware: 'false'
+      features.operators.openshift.io/tls-profiles: 'false'
+      features.operators.openshift.io/token-auth-aws: 'false'
+      features.operators.openshift.io/token-auth-azure: 'false'
+      features.operators.openshift.io/token-auth-gcp: 'false'
+      olm.skipRange: '>=3.15.0 <3.18.4'
+      operators.openshift.io/valid-subscription: '["OpenShift Kubernetes Engine", "OpenShift Container Platform", "OpenShift Platform Plus"]'
+      quay-version: v3.11.0
+      repository: https://github.com/quay/container-security-operator
+      tectonic-visibility: ocs
+    apiServiceDefinitions: {}
+    crdDescriptions:
+      owned:
+      - description: Represents a set of vulnerabilities in an image manifest.
+        displayName: Image Manifest Vulnerability
+        kind: ImageManifestVuln
+        name: imagemanifestvulns.secscan.quay.redhat.com
+        version: v1alpha1
+    description: The Container Security Operator (CSO) brings Quay and Clair metadata to Kubernetes / OpenShift. Starting with vulnerability information the scope will get expanded over time. If it runs on OpenShift, the corresponding vulnerability information is shown inside the OCP Console. The Container Security Operator enables cluster administrators to monitor known container image vulnerabilities in pods running on their Kubernetes cluster. The controller sets up a watch on pods in the specified namespace(s) and queries the container registry for vulnerability information. If the container registry supports image scanning, such as [Quay](https://github.com/quay/quay) with [Clair](https://github.com/quay/clair), then the Operator will expose any vulnerabilities found via the Kubernetes API in an `ImageManifestVuln` object.  This Operator requires no additional configuration after deployment, and will begin watching pods and populating `ImageManifestVulns` immediately once installed.
+    displayName: Red Hat Quay Container Security Operator
+    installModes:
+    - supported: true
+      type: OwnNamespace
+    - supported: true
+      type: SingleNamespace
+    - supported: true
+      type: MultiNamespace
+    - supported: true
+      type: AllNamespaces
+    keywords:
+    - open source
+    - containers
+    - security
+    labels:
+      operatorframework.io/arch.amd64: supported
+      operatorframework.io/arch.arm64: supported
+      operatorframework.io/arch.ppc64le: supported
+      operatorframework.io/arch.s390x: supported
+      operatorframework.io/os.linux: supported
+    links:
+    - name: Source Code
+      url: https://github.com/quay/container-security-operator
+    maintainers:
+    - email: support@redhat.com
+      name: Red Hat
+    maturity: alpha
+    provider:
+      name: Red Hat
+relatedImages:
+- image: registry.redhat.io/quay/quay-container-security-operator-bundle@sha256:5330deb0674d7666a17e0975bec6223701b53c25803bd78bae619bedc2808720
+  name: ''
+- image: registry.redhat.io/quay/quay-container-security-rhel9-operator@sha256:18251e8f651a65a7dd131e00f226fbef938ef392d89bc673ce9e32b01e316f83
+  name: quay-container-security-rhel9-operator
+schema: olm.bundle
+---
 image: registry.redhat.io/quay/quay-container-security-operator-bundle@sha256:246712ce23cdd590ff83d84e9800b4ed761886ed5bab9f9cda4125a5d930e7e5
 name: container-security-operator.v3.4.7
 package: container-security-operator
@@ -12994,28 +13082,6 @@ relatedImages:
   name: container-security-operator
 schema: olm.bundle
 ---
-entries:
-- message: "The Container Security Operator (CSO) has been deprecated as of Red Hat Quay 3.16 (OCP 4.20) and is planned for removal in a future release of Red Hat Quay and OpenShift Container Platform.\n\nThe official replacement is Red Hat Advanced Cluster Security for Kubernetes (RHACS). RHACS provides comprehensive vulnerability scanning, compliance, and runtime security, including the OpenShift Console Plugin that delivers vulnerability information directly in the OpenShift web console.\n\nFor migration guidance, see:\nhttps://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/configuring/accessing-vulnerability-information-in-web-console\n"
-  reference:
-    schema: olm.package
-- message: "The stable-3.16 channel is deprecated. The Container Security Operator is planned for removal in a future release of Red Hat Quay and OpenShift Container Platform. Please migrate to Red Hat Advanced Cluster Security for Kubernetes (RHACS) for continued vulnerability scanning support.\n"
-  reference:
-    name: stable-3.16
-    schema: olm.channel
-- message: "The stable-3.17 channel is deprecated. The Container Security Operator is planned for removal in a future release of Red Hat Quay and OpenShift Container Platform. Please migrate to Red Hat Advanced Cluster Security for Kubernetes (RHACS) for continued vulnerability scanning support.\n"
-  reference:
-    name: stable-3.17
-    schema: olm.channel
-package: container-security-operator
-schema: olm.deprecations
----
-entries:
-- name: container-security-operator.v5.0.0
-  skipRange: '>=3.18.0 <5.0.0'
-name: stable-5.0
-package: container-security-operator
-schema: olm.channel
----
 image: registry.redhat.io/quay/quay-container-security-operator-bundle@sha256:92a06d7f8a0484271e434a4a66bc7ce613f97e79ac1156d6dba1cc0a4c6d7003
 name: container-security-operator.v5.0.0
 package: container-security-operator
@@ -13095,3 +13161,18 @@ relatedImages:
 - image: registry.redhat.io/quay/quay-container-security-rhel9-operator@sha256:9ad60ea584fcf517b5cb9a79fdf3f8660e324b888d1adee1548c80bd75503b06
   name: quay-container-security-rhel9-operator-1
 schema: olm.bundle
+---
+entries:
+- message: "The Container Security Operator (CSO) has been deprecated as of Red Hat Quay 3.16 (OCP 4.20) and is planned for removal in a future release of Red Hat Quay and OpenShift Container Platform.\n\nThe official replacement is Red Hat Advanced Cluster Security for Kubernetes (RHACS). RHACS provides comprehensive vulnerability scanning, compliance, and runtime security, including the OpenShift Console Plugin that delivers vulnerability information directly in the OpenShift web console.\n\nFor migration guidance, see:\nhttps://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/configuring/accessing-vulnerability-information-in-web-console\n"
+  reference:
+    schema: olm.package
+- message: "The stable-3.16 channel is deprecated. The Container Security Operator is planned for removal in a future release of Red Hat Quay and OpenShift Container Platform. Please migrate to Red Hat Advanced Cluster Security for Kubernetes (RHACS) for continued vulnerability scanning support.\n"
+  reference:
+    name: stable-3.16
+    schema: olm.channel
+- message: "The stable-3.17 channel is deprecated. The Container Security Operator is planned for removal in a future release of Red Hat Quay and OpenShift Container Platform. Please migrate to Red Hat Advanced Cluster Security for Kubernetes (RHACS) for continued vulnerability scanning support.\n"
+  reference:
+    name: stable-3.17
+    schema: olm.channel
+package: container-security-operator
+schema: olm.deprecations
