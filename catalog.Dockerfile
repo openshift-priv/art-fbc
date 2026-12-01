@@ -20,13 +20,3 @@ COPY --from=builder /tmp/cache /tmp/cache
 # Set FBC-specific label for the location of the FBC root directory
 # in the image
 LABEL operators.operatorframework.io.index.configs.v1=/configs
-ENV __doozer_group=mtc-1.8
-ENV __doozer_key=openshift-migration-operator
-ENV __doozer_version=1.8.19
-ENV __doozer_release=20261201100621.ocp4.14
-ENV __doozer_bundle_nvrs=openshift-migration-operator-metadata-container-1.8.19.202612010845.p2.g227fa79.assembly.stream.el8-1
-LABEL io.openshift.build.source-location=https://github.com/migtools/mig-operator
-LABEL io.openshift.build.commit.id=227fa7946e73be86dc498b4d4c45dab8a2ba6f6f
-LABEL com.redhat.art.name=openshift-migration-operator-fbc
-LABEL com.redhat.art.nvr=openshift-migration-operator-fbc-1.8.19-20261201100621.ocp4.14
-LABEL com.redhat.art.bundle.pullspec=registry.redhat.io/rhmtc/openshift-migration-operator-bundle@sha256:0a6cbca1ebd17b25e998d50c16c30b26500b7e112ecea854ca31bac6391e5e9c
