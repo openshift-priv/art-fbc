@@ -20,3 +20,13 @@ COPY --from=builder /tmp/cache /tmp/cache
 # Set FBC-specific label for the location of the FBC root directory
 # in the image
 LABEL operators.operatorframework.io.index.configs.v1=/configs
+ENV __doozer_group=openshift-4.16
+ENV __doozer_key=ingress-node-firewall-operator
+ENV __doozer_version=4.16.0
+ENV __doozer_release=20261203055224
+ENV __doozer_bundle_nvrs=ingress-node-firewall-operator-bundle-container-v4.16.0.202612022036.p2.g6258c89.assembly.stream.el9-1
+LABEL io.openshift.build.source-location=https://github.com/openshift/ingress-node-firewall
+LABEL io.openshift.build.commit.id=6258c89796421f5c985b35f7208f891fb3f7a2e8
+LABEL com.redhat.art.name=ingress-node-firewall-operator-fbc
+LABEL com.redhat.art.nvr=ingress-node-firewall-operator-fbc-4.16.0-20261203055224
+LABEL com.redhat.art.bundle.pullspec=registry.redhat.io/openshift4/ingress-node-firewall-operator-bundle@sha256:a93c070fe398b5ae334154d0a48d98c8eda75a04ddfed4d54d57c2c237b7b83c
