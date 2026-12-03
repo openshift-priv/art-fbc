@@ -20,13 +20,3 @@ COPY --from=builder /tmp/cache /tmp/cache
 # Set FBC-specific label for the location of the FBC root directory
 # in the image
 LABEL operators.operatorframework.io.index.configs.v1=/configs
-ENV __doozer_group=openshift-4.14
-ENV __doozer_key=ose-aws-efs-csi-driver-operator
-ENV __doozer_version=4.14.0
-ENV __doozer_release=20261202035750
-ENV __doozer_bundle_nvrs=ose-aws-efs-csi-driver-operator-bundle-container-v4.14.0.202612011911.p2.g4fe5d33.assembly.stream.el8-1
-LABEL io.openshift.build.source-location=https://github.com/openshift/aws-efs-csi-driver-operator
-LABEL io.openshift.build.commit.id=4fe5d33acf12dca124f81691110cb169a495565c
-LABEL com.redhat.art.name=ose-aws-efs-csi-driver-operator-fbc
-LABEL com.redhat.art.nvr=ose-aws-efs-csi-driver-operator-fbc-4.14.0-20261202035750
-LABEL com.redhat.art.bundle.pullspec=registry.redhat.io/openshift4/ose-aws-efs-csi-driver-operator-bundle@sha256:9991262414f9b117a52cecf7e4935a6a5b8c7a1f3dc0c527a6dde0b903d24bd3
