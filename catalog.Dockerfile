@@ -21,8 +21,8 @@ COPY --from=builder /tmp/cache /tmp/cache
 # in the image
 LABEL operators.operatorframework.io.index.configs.v1=/configs
 LABEL com.redhat.art.name=quay-fbc-unified
-LABEL com.redhat.art.nvr=quay-fbc-unified-4.16-20261203174701539426.ocp4.16
+LABEL com.redhat.art.nvr=quay-fbc-unified-4.16-20261203190401393798.ocp4.16
 ENV __doozer_group=quay-3.16
 ENV __doozer_version=4.16
-ENV __doozer_release=20261203174701539426.ocp4.16
+ENV __doozer_release=20261203190401393798.ocp4.16
 ENV __doozer_bundle_nvrs=container-security-operator-metadata-container-3.16.8.202612020016.p2.g637eecb.assembly.stream.el9-1,container-security-operator-metadata-container-3.18.4.202611240123.p2.gefe7a2b.assembly.stream.el9-1,quay-bridge-operator-metadata-container-3.16.8.202612022123.p2.g7191aa2.assembly.stream.el9-1,quay-bridge-operator-metadata-container-3.18.4.202611240123.p2.gd512ca6.assembly.stream.el9-1,quay-operator-metadata-container-3.16.8.202612022226.p2.g1ff4b6a.assembly.stream.el9-1,quay-operator-metadata-container-3.18.4.202611240123.p2.g7ec3a42.assembly.stream.el9-1
