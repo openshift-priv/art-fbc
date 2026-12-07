@@ -21,8 +21,8 @@ COPY --from=builder /tmp/cache /tmp/cache
 # in the image
 LABEL operators.operatorframework.io.index.configs.v1=/configs
 LABEL com.redhat.art.name=quay-fbc-unified
-LABEL com.redhat.art.nvr=quay-fbc-unified-4.20-20261205050745194048.ocp4.20
+LABEL com.redhat.art.nvr=quay-fbc-unified-4.20-20261207173234931320.ocp4.20
 ENV __doozer_group=quay-3.10
 ENV __doozer_version=4.20
-ENV __doozer_release=20261205050745194048.ocp4.20
+ENV __doozer_release=20261207173234931320.ocp4.20
 ENV __doozer_bundle_nvrs=container-security-operator-metadata-container-3.10.29.202612022202.p2.gff0e7ff.assembly.stream.el8-1,container-security-operator-metadata-container-3.12.25.202612031903.p2.g3a5e7d0.assembly.stream.el8-1,container-security-operator-metadata-container-3.9.29.202612031903.p2.gc330d30.assembly.stream.el8-1,quay-bridge-operator-metadata-container-3.10.29.202612022202.p2.gd1f9a8d.assembly.stream.el8-1,quay-bridge-operator-metadata-container-3.12.25.202612031903.p2.gf5eaea2.assembly.stream.el8-1,quay-bridge-operator-metadata-container-3.9.29.202612031903.p2.g5ee6ee2.assembly.stream.el8-1,quay-operator-metadata-container-3.10.29.202612031711.p2.ga238bb9.assembly.stream.el8-1,quay-operator-metadata-container-3.12.25.202612031903.p2.g1cbf7a5.assembly.stream.el8-1,quay-operator-metadata-container-3.9.29.202612031903.p2.gfe5cc35.assembly.stream.el8-1
