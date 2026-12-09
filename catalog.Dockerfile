@@ -20,14 +20,3 @@ COPY --from=builder /tmp/cache /tmp/cache
 # Set FBC-specific label for the location of the FBC root directory
 # in the image
 LABEL operators.operatorframework.io.index.configs.v1=/configs
-ENV __doozer_group=external-secrets-1.1
-ENV __doozer_key=external-secrets-operator
-ENV __doozer_version=1.1.2
-ENV __doozer_release=20261208225804.ocp4.22
-ENV __doozer_bundle_nvrs=external-secrets-operator-metadata-container-1.1.2.202612082002.p2.g763c78d.assembly.stream.el9-1
-LABEL io.openshift.build.source-location=https://github.com/openshift/external-secrets-operator
-LABEL io.openshift.build.commit.id=763c78d6532052000c2dbdabcb28bb6198602f9e
-LABEL com.redhat.art.name=external-secrets-operator-fbc
-LABEL com.redhat.art.nvr=external-secrets-operator-fbc-1.1.2-20261208225804.ocp4.22
-LABEL com.redhat.art.bundle.pullspec=registry.redhat.io/external-secrets-operator/external-secrets-operator-bundle@sha256:4d4e778a40123c02a9ced7f1e0b368dc63ba4e0e2092468d1f83d96d0b800ceb
-LABEL com.redhat.art.private-fixes=false
