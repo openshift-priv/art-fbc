@@ -20,13 +20,3 @@ COPY --from=builder /tmp/cache /tmp/cache
 # Set FBC-specific label for the location of the FBC root directory
 # in the image
 LABEL operators.operatorframework.io.index.configs.v1=/configs
-ENV __doozer_group=openshift-5.1
-ENV __doozer_key=ptp-operator
-ENV __doozer_version=5.1.0
-ENV __doozer_release=20261207184503
-ENV __doozer_bundle_nvrs=ose-ptp-operator-metadata-container-v5.1.0.202612070256.p2.g13ff651.assembly.stream.el9-1
-LABEL io.openshift.build.source-location=https://github.com/openshift/ptp-operator
-LABEL io.openshift.build.commit.id=13ff651df58202b45ecad0cc73a2da0eb752c958
-LABEL com.redhat.art.name=ptp-operator-fbc
-LABEL com.redhat.art.nvr=ptp-operator-fbc-5.1.0-20261207184503
-LABEL com.redhat.art.bundle.pullspec=registry.redhat.io/openshift5/ose-ptp-operator-bundle@sha256:39197551aff6283d4a814db41f01a3ad2bd7332445f51adfa3bbeddb1732836e
