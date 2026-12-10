@@ -20,3 +20,14 @@ COPY --from=builder /tmp/cache /tmp/cache
 # Set FBC-specific label for the location of the FBC root directory
 # in the image
 LABEL operators.operatorframework.io.index.configs.v1=/configs
+ENV __doozer_group=quay-3.14
+ENV __doozer_key=container-security-operator
+ENV __doozer_version=3.14.11
+ENV __doozer_release=20261210164936.ocp4.12
+ENV __doozer_bundle_nvrs=container-security-operator-metadata-container-3.14.11.202612101403.p2.g589341f.assembly.stream.el8-1
+LABEL io.openshift.build.source-location=https://github.com/quay/container-security-operator
+LABEL io.openshift.build.commit.id=589341fc63bf4c61d349b2823a5ced223c097b18
+LABEL com.redhat.art.name=container-security-operator-fbc
+LABEL com.redhat.art.nvr=container-security-operator-fbc-3.14.11-20261210164936.ocp4.12
+LABEL com.redhat.art.bundle.pullspec=registry.redhat.io/quay/quay-container-security-operator-bundle@sha256:6e8f186d278f36308ffa44451604c16bcf5a1e2f2e090a4afb60f9b9f031e61a
+LABEL com.redhat.art.private-fixes=false
