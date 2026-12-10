@@ -33,6 +33,9 @@ entries:
 - name: multicluster-engine.v2.10.8
   replaces: multicluster-engine.v2.10.7
   skipRange: '>=2.8.0 <2.10.8'
+- name: multicluster-engine.v2.10.9
+  replaces: multicluster-engine.v2.10.8
+  skipRange: '>=2.8.0 <2.10.9'
 name: stable-2.10
 package: multicluster-engine
 schema: olm.channel
@@ -166,9 +169,6 @@ entries:
 - name: multicluster-engine.v2.9.9
   replaces: multicluster-engine.v2.9.8
   skipRange: '>=2.8.0 <2.9.9'
-- name: multicluster-engine.v2.9.10
-  replaces: multicluster-engine.v2.9.9
-  skipRange: '>=2.8.0 <2.9.10'
 name: stable-2.9
 package: multicluster-engine
 schema: olm.channel
@@ -2016,6 +2016,210 @@ relatedImages:
   name: ose_cluster_api_rhel9
 - image: registry.redhat.io/rhel8/postgresql-12@sha256:3c121cb311a4466e9f91e2f440b352348a5e22af99bc1d184dd7b293f5930d43
   name: postgresql_12
+schema: olm.bundle
+---
+image: registry.redhat.io/multicluster-engine/mce-operator-bundle@sha256:3bb2bf249225c42770666b8b7814e40e558b8029bdc97e8128bad488c3c7a287
+name: multicluster-engine.v2.10.9
+package: multicluster-engine
+properties:
+- type: olm.gvk
+  value:
+    group: multicluster.openshift.io
+    kind: MultiClusterEngine
+    version: v1
+- type: olm.maxOpenShiftVersion
+  value: '4.21'
+- type: olm.package
+  value:
+    packageName: multicluster-engine
+    version: 2.10.9
+- type: olm.csv.metadata
+  value:
+    annotations:
+      alm-examples: '[{"apiVersion": "multicluster.openshift.io/v1", "kind": "MultiClusterEngine", "metadata": {"name": "multiclusterengine"}, "spec": {}}]'
+      capabilities: Seamless Upgrades
+      categories: Integration & Delivery
+      certified: 'true'
+      createdAt: '2026-10-04T00:00:00Z'
+      description: Foundational components for central management of multiple OpenShift Container Platform and Kubernetes clusters
+      features.operators.openshift.io/cnf: 'false'
+      features.operators.openshift.io/cni: 'false'
+      features.operators.openshift.io/csi: 'false'
+      features.operators.openshift.io/disconnected: 'true'
+      features.operators.openshift.io/fips-compliant: 'true'
+      features.operators.openshift.io/proxy-aware: 'true'
+      features.operators.openshift.io/tls-profiles: 'false'
+      features.operators.openshift.io/token-auth-aws: 'false'
+      features.operators.openshift.io/token-auth-azure: 'false'
+      features.operators.openshift.io/token-auth-gcp: 'false'
+      olm.properties: '[{"type": "olm.maxOpenShiftVersion", "value": "4.21"}]'
+      olm.skipRange: '>=2.8.0 <2.10.9'
+      operatorframework.io/initialization-resource: '{"apiVersion":"multicluster.openshift.io/v1", "kind":"MultiClusterEngine","metadata":{"name":"multiclusterengine"},"spec": {}}'
+      operatorframework.io/suggested-namespace: multicluster-engine
+      operators.openshift.io/infrastructure-features: '["disconnected", "proxy-aware", "fips"]'
+      operators.openshift.io/must-gather-image: registry.redhat.io/multicluster-engine/must-gather-rhel9@sha256:813dbdcc9e41dc31aff57a2e9d84f22c933c66a5da98a2a47f5f19480e9b334d
+      operators.openshift.io/valid-subscription: '["OpenShift Kubernetes Engine", "OpenShift Container Platform", "OpenShift Platform Plus"]'
+      repository: https://github.com/stolostron/backplane-operator
+      support: Red Hat
+    apiServiceDefinitions: {}
+    crdDescriptions:
+      owned:
+      - description: "MultiClusterEngine defines the configuration for an instance\nof a multicluster engine, a central point providing the foundational components for managing multiple Kubernetes-based clusters. The deployment of the multicluster engine components is\ndetermined based on the configuration that is defined in this resource."
+        displayName: multicluster engine for Kubernetes
+        kind: MultiClusterEngine
+        name: multiclusterengines.multicluster.openshift.io
+        specDescriptors:
+        - description: 'Specifies deployment replication for improved availability. Options are: Basic and High (default)'
+          displayName: Availability Configuration
+          path: availabilityConfig
+          x-descriptors:
+          - urn:alm:descriptor:com.tectonic.ui:advanced
+          - urn:alm:descriptor:com.tectonic.ui:select:High
+          - urn:alm:descriptor:com.tectonic.ui:select:Basic
+        - description: Override pull secret for accessing MultiClusterEngine operand and endpoint images
+          displayName: Image Pull Secret
+          path: imagePullSecret
+          x-descriptors:
+          - urn:alm:descriptor:io.kubernetes:Secret
+          - urn:alm:descriptor:com.tectonic.ui:advanced
+        - description: The name of the local-cluster resource
+          displayName: Local Cluster Name
+          path: localClusterName
+          x-descriptors:
+          - urn:alm:descriptor:io.kubernetes:text
+          - urn:alm:descriptor:com.tectonic.ui:advanced
+        - description: Developer Overrides
+          displayName: Developer Overrides
+          path: overrides
+          x-descriptors:
+          - urn:alm:descriptor:com.tectonic.ui:hidden
+        - description: 'Provides optional configuration for components, the list of which can be found here: https://github.com/stolostron/backplane-operator/tree/main/docs/available-components.md'
+          displayName: Component Configuration
+          path: overrides.components
+          x-descriptors:
+          - urn:alm:descriptor:com.tectonic.ui:hidden
+        - description: Namespace to install Assisted Installer operator
+          displayName: Custom Infrastructure Operator Namespace
+          path: overrides.infrastructureCustomNamespace
+          x-descriptors:
+          - urn:alm:descriptor:com.tectonic.ui:hidden
+        - description: Location where MCE resources will be placed
+          displayName: Target Namespace
+          path: targetNamespace
+          x-descriptors:
+          - urn:alm:descriptor:io.kubernetes:text
+          - urn:alm:descriptor:com.tectonic.ui:advanced
+        version: v1
+    description: "Multicluster engine for Kubernetes provides the foundational components that are necessary for the centralized management of multiple Kubernetes-based clusters across data centers, public clouds, and private clouds. You can use the engine to create Red Hat OpenShift Container Platform clusters on selected providers, or import existing Kubernetes-based clusters. After the clusters are managed, you can use the APIs that are provided by the engine to distribute configuration based on placement policy.\n\n## Installing\n\nInstall the multicluster engine for Kubernetes operator by following instructions that display when you click the `Install` button. After installing the operator, create an instance of the `MultiClusterEngine` resource to install the engine components that provide the management APIs.\n\nYou can find additional installation guidance in the [documentation](https://access.redhat.com/documentation/en-us/red_hat_advanced_cluster_management_for_kubernetes/2.15/html/clusters/cluster_mce_overview#mce-install-intro)."
+    displayName: multicluster engine for Kubernetes
+    installModes:
+    - supported: true
+      type: OwnNamespace
+    - supported: false
+      type: SingleNamespace
+    - supported: false
+      type: MultiNamespace
+    - supported: false
+      type: AllNamespaces
+    keywords:
+    - multiclusterengine
+    - mce
+    labels:
+      operatorframework.io/arch.amd64: supported
+      operatorframework.io/arch.arm64: supported
+      operatorframework.io/arch.ppc64le: supported
+      operatorframework.io/arch.s390x: supported
+      operatorframework.io/os.linux: supported
+    links:
+    - name: Documentation
+      url: https://access.redhat.com/documentation/en-us/red_hat_advanced_cluster_management_for_kubernetes/2.15/html/clusters/index
+    maintainers:
+    - email: acm-contact@redhat.com
+      name: Red Hat
+    maturity: stable
+    provider:
+      name: Red Hat
+relatedImages:
+- image: registry.redhat.io/multicluster-engine/addon-manager-rhel9@sha256:ff813997d9a2f16e46774d7323fde3f1cf60cf4c2f136c176022df410aad2199
+  name: addon-manager-rhel9
+- image: registry.redhat.io/multicluster-engine/assisted-image-service-rhel9@sha256:4406b2231cd45fa5cc2c89b5921fa6a51dd1eed5f09eff6d11ede3151a656aa2
+  name: assisted-image-service-rhel9
+- image: registry.redhat.io/multicluster-engine/assisted-installer-agent-rhel9@sha256:4fffee1475ea2fa73f32f5c1c9a3383abe5208290d0448a11720fc4617715ee7
+  name: assisted-installer-agent-rhel9
+- image: registry.redhat.io/multicluster-engine/assisted-installer-controller-rhel9@sha256:322b1a97f5c724da6f094bf97ad5113e207cb0504c5e9bb56096664938d219c8
+  name: assisted-installer-controller-rhel9
+- image: registry.redhat.io/multicluster-engine/assisted-installer-rhel9@sha256:419067b1093011309da59d54226151f5527a7328bfc526b5cb023c0f10a19ce1
+  name: assisted-installer-rhel9
+- image: registry.redhat.io/multicluster-engine/assisted-service-9-rhel9@sha256:fed4bf2156a7798878d5ec5e45289e07c4ba460a697cc97afaebabef94f41610
+  name: assisted-service-9-rhel9
+- image: registry.redhat.io/multicluster-engine/backplane-rhel9-operator@sha256:0968156fe0be94d3f30c9e37e3e976ae13e77499e217e7f577453d988396438a
+  name: backplane-rhel9-operator
+- image: registry.redhat.io/multicluster-engine/capoa-bootstrap-rhel9@sha256:f4c25463ac374ab6f86ae0a7edc3605ff0142aaaea7cc445defba74bf72b896f
+  name: capoa-bootstrap-rhel9
+- image: registry.redhat.io/multicluster-engine/capoa-control-plane-rhel9@sha256:3cf29305a77fbd191a73bdc99dac871ed63212d0edd4cb2b25c9a9f954042ca4
+  name: capoa-control-plane-rhel9
+- image: registry.redhat.io/multicluster-engine/cluster-api-provider-agent-rhel9@sha256:0bb7699201ada8ccddd81f3c8f308a3a7d516fb731388ed73693523bedcf89df
+  name: cluster-api-provider-agent-rhel9
+- image: registry.redhat.io/multicluster-engine/cluster-api-provider-aws-rhel9@sha256:77bc3941cbcab3fc4997276f0048456e3690d76d4988f30b7f2673e6f6fd3f4c
+  name: cluster-api-provider-aws-rhel9
+- image: registry.redhat.io/multicluster-engine/cluster-api-provider-kubevirt-rhel9@sha256:c66bfe9fc84f964ae621c20062ec6417d042a2bfc5237c99977205f927f6ab41
+  name: cluster-api-provider-kubevirt-rhel9
+- image: registry.redhat.io/multicluster-engine/cluster-curator-controller-rhel9@sha256:9a546d67816ff9ffa4530630734360adcf27d8474e3dea18f31764c474d2551e
+  name: cluster-curator-controller-rhel9
+- image: registry.redhat.io/multicluster-engine/cluster-image-set-controller-rhel9@sha256:1f6346f5c691f6902b526e7784c0cfa5540584433fff7d668f9287f83f3239a1
+  name: cluster-image-set-controller-rhel9
+- image: registry.redhat.io/multicluster-engine/cluster-proxy-addon-rhel9@sha256:9beca8d0fa3f4b3f31af50459c21f8f4c3dbf344c34bb0530373370f920d2688
+  name: cluster-proxy-addon-rhel9
+- image: registry.redhat.io/multicluster-engine/cluster-proxy-rhel9@sha256:eda0ff3bb05b915ee344ef9dd321a1aed78bbcb056ab582c690c2a74205c6738
+  name: cluster-proxy-rhel9
+- image: registry.redhat.io/multicluster-engine/clusterclaims-controller-rhel9@sha256:4511bbe5768c8b84da79538659fd492c30328f84130938289fe9c837a4f56192
+  name: clusterclaims-controller-rhel9
+- image: registry.redhat.io/multicluster-engine/clusterlifecycle-state-metrics-rhel9@sha256:42c5e28deaec095a95089c6e6fa4e8a4ca582b7ba771bbdbbea8802ae493032f
+  name: clusterlifecycle-state-metrics-rhel9
+- image: registry.redhat.io/multicluster-engine/console-mce-rhel9@sha256:2d4169c7c79c34c9b22528dfcc00bfedf2ee247da02d03c8d6e66aa96c9306c1
+  name: console-mce-rhel9
+- image: registry.redhat.io/multicluster-engine/discovery-rhel9@sha256:e7c9f23e0cf7a2c936eabea4274e60189fe441f956807abd251c795b2d57fa78
+  name: discovery-rhel9
+- image: registry.redhat.io/multicluster-engine/hive-rhel9@sha256:392bc12b0f902dae4f203ed3dcd5bb1ee7d0e2ac6283f44ed661ff5b2c0c3e2c
+  name: hive-rhel9
+- image: registry.redhat.io/multicluster-engine/hypershift-addon-rhel9-operator@sha256:931cec379a436ae0750f5f1cd1b82858a052bba60ac7fcc0db6a55c636b29d68
+  name: hypershift-addon-rhel9-operator
+- image: registry.redhat.io/multicluster-engine/hypershift-cli-rhel9@sha256:240b22557b8ba4c2f4406c0953b18fa32a58be35946422a0906481dc834531c4
+  name: hypershift-cli-rhel9
+- image: registry.redhat.io/multicluster-engine/hypershift-rhel9-operator@sha256:a5787fa51055b2414992cd652ea0db76ae3fa45e41fed1eab3253bb293938fda
+  name: hypershift-rhel9-operator
+- image: registry.redhat.io/multicluster-engine/image-based-install-rhel9@sha256:6576849a84408d14311349c1f2415d35ef8e3fc2786a812dfd8de8723444ac39
+  name: image-based-install-rhel9
+- image: registry.redhat.io/multicluster-engine/kube-rbac-proxy-mce-rhel9@sha256:535e2ee454540ef6b4562de85dfaa27eb1d59832e0d0a010f8db37024b6831c1
+  name: kube-rbac-proxy-mce-rhel9
+- image: registry.redhat.io/multicluster-engine/managed-serviceaccount-rhel9@sha256:ce979aedeec4c039ef64ae75d7ad786fe88300f190da5f895bd996077072c9c0
+  name: managed-serviceaccount-rhel9
+- image: registry.redhat.io/multicluster-engine/managedcluster-import-controller-rhel9@sha256:ef3b0ae2a62874ba0ffbad70a4bee86dc10196b5f450d9c99c93e3591782895d
+  name: managedcluster-import-controller-rhel9
+- image: registry.redhat.io/multicluster-engine/mce-capi-webhook-config-rhel9@sha256:663214b18210dcf7bf2219408a414a793e0bf25055dcfd7ed8bcf039e993282a
+  name: mce-capi-webhook-config-rhel9
+- image: registry.redhat.io/multicluster-engine/mce-operator-bundle@sha256:3bb2bf249225c42770666b8b7814e40e558b8029bdc97e8128bad488c3c7a287
+  name: ''
+- image: registry.redhat.io/multicluster-engine/multicloud-manager-rhel9@sha256:2368892526f239bb255dc809ce283aceba94e68342f6ec9bb01f167cedf6a4ad
+  name: multicloud-manager-rhel9
+- image: registry.redhat.io/multicluster-engine/must-gather-rhel9@sha256:813dbdcc9e41dc31aff57a2e9d84f22c933c66a5da98a2a47f5f19480e9b334d
+  name: must-gather-rhel9
+- image: registry.redhat.io/multicluster-engine/placement-rhel9@sha256:8bd3a2df05e05c9eef3f961b60d407c4f3a66f55e1941e89383f5ba5a3232703
+  name: placement-rhel9
+- image: registry.redhat.io/multicluster-engine/provider-credential-controller-rhel9@sha256:f29b7208dac87112b377725774059a429d4d5f003d925905c5b25c0e64a88957
+  name: provider-credential-controller-rhel9
+- image: registry.redhat.io/multicluster-engine/registration-operator-rhel9@sha256:277be1ef78f8459ac2cb2f020eec258d42ded8385c4bab1bbe03e2919541593a
+  name: registration-operator-rhel9
+- image: registry.redhat.io/multicluster-engine/registration-rhel9@sha256:fe056d2c2bdac02403ecda14350d0c6d4e013c6fdc6c6d4ae88c1b74b67bb202
+  name: registration-rhel9
+- image: registry.redhat.io/multicluster-engine/work-rhel9@sha256:1712ba06210de705691c4792f6b96920fde364f3a27e694117e24feb2572e209
+  name: work-rhel9
+- image: registry.redhat.io/openshift4/ose-baremetal-cluster-api-controllers-rhel9@sha256:3d8ee0f62e0f11c99062bafa42a2650d1d88ce5facd504a62cf0cda6e15c61c6
+  name: ose-baremetal-cluster-api-controllers-rhel9
+- image: registry.redhat.io/openshift4/ose-cluster-api-rhel9@sha256:8b714ab8dc0aa500d121ec2fc6794450e835df9093ecfb844002c52b987f1a20
+  name: ose-cluster-api-rhel9
+- image: registry.redhat.io/rhel8/postgresql-12@sha256:35f610ea833205acb32c6e8bd8f9195920833a8ea83cf5866d5ff565fc1cd572
+  name: postgresql-12
 schema: olm.bundle
 ---
 image: registry.redhat.io/multicluster-engine/mce-operator-bundle@sha256:a26fd2b8c344b99a784e8657c75d92789fb66d266846950f99e7a1e31a87aedc
@@ -9865,210 +10069,4 @@ relatedImages:
   name: ose_cluster_api_rhel9
 - image: registry.redhat.io/rhel8/postgresql-12@sha256:3c121cb311a4466e9f91e2f440b352348a5e22af99bc1d184dd7b293f5930d43
   name: postgresql_12
-schema: olm.bundle
----
-image: registry.redhat.io/multicluster-engine/mce-operator-bundle@sha256:6537c6ac110abd531ac88f391affb914d776241bad88ea568901be1099d2bfb1
-name: multicluster-engine.v2.9.10
-package: multicluster-engine
-properties:
-- type: olm.gvk
-  value:
-    group: multicluster.openshift.io
-    kind: MultiClusterEngine
-    version: v1
-- type: olm.maxOpenShiftVersion
-  value: '4.20'
-- type: olm.package
-  value:
-    packageName: multicluster-engine
-    version: 2.9.10
-- type: olm.csv.metadata
-  value:
-    annotations:
-      alm-examples: '[{"apiVersion": "multicluster.openshift.io/v1", "kind": "MultiClusterEngine", "metadata": {"name": "multiclusterengine"}, "spec": {}}]'
-      capabilities: Seamless Upgrades
-      categories: Integration & Delivery
-      certified: 'true'
-      createdAt: '2026-10-06T00:00:00Z'
-      description: Foundational components for central management of multiple OpenShift Container Platform and Kubernetes clusters
-      features.operators.openshift.io/cnf: 'false'
-      features.operators.openshift.io/cni: 'false'
-      features.operators.openshift.io/csi: 'false'
-      features.operators.openshift.io/disconnected: 'true'
-      features.operators.openshift.io/fips-compliant: 'true'
-      features.operators.openshift.io/proxy-aware: 'true'
-      features.operators.openshift.io/tls-profiles: 'false'
-      features.operators.openshift.io/token-auth-aws: 'false'
-      features.operators.openshift.io/token-auth-azure: 'false'
-      features.operators.openshift.io/token-auth-gcp: 'false'
-      olm.properties: '[{"type": "olm.maxOpenShiftVersion", "value": "4.20"}]'
-      olm.skipRange: '>=2.8.0 <2.9.10'
-      operatorframework.io/initialization-resource: '{"apiVersion":"multicluster.openshift.io/v1", "kind":"MultiClusterEngine","metadata":{"name":"multiclusterengine"},"spec": {}}'
-      operatorframework.io/suggested-namespace: multicluster-engine
-      operators.openshift.io/infrastructure-features: '["disconnected", "proxy-aware", "fips"]'
-      operators.openshift.io/must-gather-image: registry.redhat.io/multicluster-engine/must-gather-rhel9@sha256:f5f0cda9f83fef38620603916bd2dc71de2bef70006360c76fd155aa7073b877
-      operators.openshift.io/valid-subscription: '["OpenShift Kubernetes Engine", "OpenShift Container Platform", "OpenShift Platform Plus"]'
-      repository: https://github.com/stolostron/backplane-operator
-      support: Red Hat
-    apiServiceDefinitions: {}
-    crdDescriptions:
-      owned:
-      - description: "MultiClusterEngine defines the configuration for an instance\nof a multicluster engine, a central point providing the foundational components for managing multiple Kubernetes-based clusters. The deployment of the multicluster engine components is\ndetermined based on the configuration that is defined in this resource."
-        displayName: MultiCluster Engine
-        kind: MultiClusterEngine
-        name: multiclusterengines.multicluster.openshift.io
-        specDescriptors:
-        - description: 'Specifies deployment replication for improved availability. Options are: Basic and High (default)'
-          displayName: Availability Configuration
-          path: availabilityConfig
-          x-descriptors:
-          - urn:alm:descriptor:com.tectonic.ui:advanced
-          - urn:alm:descriptor:com.tectonic.ui:select:High
-          - urn:alm:descriptor:com.tectonic.ui:select:Basic
-        - description: Override pull secret for accessing MultiClusterEngine operand and endpoint images
-          displayName: Image Pull Secret
-          path: imagePullSecret
-          x-descriptors:
-          - urn:alm:descriptor:io.kubernetes:Secret
-          - urn:alm:descriptor:com.tectonic.ui:advanced
-        - description: The name of the local-cluster resource
-          displayName: Local Cluster Name
-          path: localClusterName
-          x-descriptors:
-          - urn:alm:descriptor:io.kubernetes:text
-          - urn:alm:descriptor:com.tectonic.ui:advanced
-        - description: Developer Overrides
-          displayName: Developer Overrides
-          path: overrides
-          x-descriptors:
-          - urn:alm:descriptor:com.tectonic.ui:hidden
-        - description: 'Provides optional configuration for components, the list of which can be found here: https://github.com/stolostron/backplane-operator/tree/main/docs/available-components.md'
-          displayName: Component Configuration
-          path: overrides.components
-          x-descriptors:
-          - urn:alm:descriptor:com.tectonic.ui:hidden
-        - description: Namespace to install Assisted Installer operator
-          displayName: Custom Infrastructure Operator Namespace
-          path: overrides.infrastructureCustomNamespace
-          x-descriptors:
-          - urn:alm:descriptor:com.tectonic.ui:hidden
-        - description: Location where MCE resources will be placed
-          displayName: Target Namespace
-          path: targetNamespace
-          x-descriptors:
-          - urn:alm:descriptor:io.kubernetes:text
-          - urn:alm:descriptor:com.tectonic.ui:advanced
-        version: v1
-    description: "Multicluster engine for Kubernetes provides the foundational components that are necessary for the centralized management of multiple Kubernetes-based clusters across data centers, public clouds, and private clouds. You can use the engine to create Red Hat OpenShift Container Platform clusters on selected providers, or import existing Kubernetes-based clusters. After the clusters are managed, you can use the APIs that are provided by the engine to distribute configuration based on placement policy.\n\n## Installing\n\nInstall the multicluster engine for Kubernetes operator by following instructions that display when you click the `Install` button. After installing the operator, create an instance of the `MultiClusterEngine` resource to install the engine components that provide the management APIs.\n\nYou can find additional installation guidance in the [documentation](https://access.redhat.com/documentation/en-us/red_hat_advanced_cluster_management_for_kubernetes/2.14/html/clusters/cluster_mce_overview#mce-install-intro)."
-    displayName: multicluster engine for Kubernetes
-    installModes:
-    - supported: true
-      type: OwnNamespace
-    - supported: false
-      type: SingleNamespace
-    - supported: false
-      type: MultiNamespace
-    - supported: true
-      type: AllNamespaces
-    keywords:
-    - multiclusterengine
-    - mce
-    labels:
-      operatorframework.io/arch.amd64: supported
-      operatorframework.io/arch.arm64: supported
-      operatorframework.io/arch.ppc64le: supported
-      operatorframework.io/arch.s390x: supported
-      operatorframework.io/os.linux: supported
-    links:
-    - name: Documentation
-      url: https://access.redhat.com/documentation/en-us/red_hat_advanced_cluster_management_for_kubernetes/2.14/html/clusters/index
-    maintainers:
-    - email: acm-contact@redhat.com
-      name: Red Hat
-    maturity: stable
-    provider:
-      name: Red Hat
-relatedImages:
-- image: registry.redhat.io/multicluster-engine/mce-operator-bundle@sha256:6537c6ac110abd531ac88f391affb914d776241bad88ea568901be1099d2bfb1
-  name: ''
-- image: registry.redhat.io/multicluster-engine/addon-manager-rhel9@sha256:4f555075bbc7d2b5b360f60c7a5c65d8c76e754a6716518df9227f479482a911
-  name: addon-manager-rhel9
-- image: registry.redhat.io/multicluster-engine/assisted-image-service-rhel9@sha256:348001a57c1e8a98cea2c696fe4ad412957d06de45fb62effd3e88a0682edad2
-  name: assisted-image-service-rhel9
-- image: registry.redhat.io/multicluster-engine/assisted-installer-agent-rhel9@sha256:4b88bd03ed5315b96c12592e81f57ddc1828dbd9d6df445c53d7cc0f65bf5c16
-  name: assisted-installer-agent-rhel9
-- image: registry.redhat.io/multicluster-engine/assisted-installer-controller-rhel9@sha256:fd785a8c1234364ad7bc2d2de5749cd6a4deacc2965cc2860165f5241eefec8b
-  name: assisted-installer-controller-rhel9
-- image: registry.redhat.io/multicluster-engine/assisted-installer-rhel9@sha256:dad400c11dd3e35ca4de2606066dfb775a62461dc7d02347cb1f6d70ef6f12d7
-  name: assisted-installer-rhel9
-- image: registry.redhat.io/multicluster-engine/assisted-service-8-rhel8@sha256:2886a5144c432e88629bea3f09c3c774856814d90196e459d96b0faa66fcb890
-  name: assisted-service-8-rhel8
-- image: registry.redhat.io/multicluster-engine/assisted-service-9-rhel9@sha256:63085b8e0dd3128e77dea90d76ec124f5181e8425baab6b1ef76c6f9400dc237
-  name: assisted-service-9-rhel9
-- image: registry.redhat.io/multicluster-engine/backplane-rhel9-operator@sha256:8542c8ef40273d43a1cefb219cc885282da116af0ab06f160cd82b0ece704731
-  name: backplane-rhel9-operator
-- image: registry.redhat.io/multicluster-engine/capoa-bootstrap-rhel9@sha256:c8b903901160c68bab13ba7a5d992988613384f6c22cb8aeacbcc12a6c4b4bc3
-  name: capoa-bootstrap-rhel9
-- image: registry.redhat.io/multicluster-engine/capoa-control-plane-rhel9@sha256:47b1d514f5784dfa95ff01e2c1b4addf5f6a1ac0bfbff528716a09267183796d
-  name: capoa-control-plane-rhel9
-- image: registry.redhat.io/multicluster-engine/cluster-api-provider-agent-rhel9@sha256:2a3da3fdb5485e020f9c994e7fd033611a3c89bd9964f0b58cda74b8281aa355
-  name: cluster-api-provider-agent-rhel9
-- image: registry.redhat.io/multicluster-engine/cluster-api-provider-kubevirt-rhel9@sha256:558e533f231348ee8015fb642c9f620f4795c9af832d344001f046903230125b
-  name: cluster-api-provider-kubevirt-rhel9
-- image: registry.redhat.io/multicluster-engine/cluster-curator-controller-rhel9@sha256:9ba472fc72d68ed8c5c3340b0e63d3fd0ef44beb6d452d466c81812ce7741841
-  name: cluster-curator-controller-rhel9
-- image: registry.redhat.io/multicluster-engine/cluster-image-set-controller-rhel9@sha256:f9eeae63ca6de61c3166aa6c4b85364aab6e7e27350a5300c8e4948801a2c383
-  name: cluster-image-set-controller-rhel9
-- image: registry.redhat.io/multicluster-engine/cluster-proxy-addon-rhel9@sha256:e27ca235739d2bed61bb351ed96433168ff12a618fdac17b5d9aad7ace03f2e2
-  name: cluster-proxy-addon-rhel9
-- image: registry.redhat.io/multicluster-engine/cluster-proxy-rhel9@sha256:35adb830fa49dbe9a30291406d0ec0bd7d85625bcd35fa865dd4e78a71e3b000
-  name: cluster-proxy-rhel9
-- image: registry.redhat.io/multicluster-engine/clusterclaims-controller-rhel9@sha256:339d21639224bb651950b9c3570c142d9168aae5eb6003e6e880cb98d0af4d15
-  name: clusterclaims-controller-rhel9
-- image: registry.redhat.io/multicluster-engine/clusterlifecycle-state-metrics-rhel9@sha256:b9e34df23171f38d951f7fe0fde9218965585122c3463e4f04acbab656618949
-  name: clusterlifecycle-state-metrics-rhel9
-- image: registry.redhat.io/multicluster-engine/console-mce-rhel9@sha256:8a1f05f5c396a80d0dd57228b3df040a9ffc0e13945c237fe5cb4155fe873470
-  name: console-mce-rhel9
-- image: registry.redhat.io/multicluster-engine/discovery-rhel9@sha256:6fa27a3ea0311966770a663ceb364baa99e1db08af357e966d8f264933333f67
-  name: discovery-rhel9
-- image: registry.redhat.io/multicluster-engine/hive-rhel9@sha256:8e43c3a5e5dc11a99fca15f41e526766bf74d273e8702cb5b35ed87700ad481a
-  name: hive-rhel9
-- image: registry.redhat.io/multicluster-engine/hypershift-addon-rhel9-operator@sha256:07dcec79308fc75b81ec6208863fcf3ec909a7a344428dbeeb5a2ee7db40d210
-  name: hypershift-addon-rhel9-operator
-- image: registry.redhat.io/multicluster-engine/hypershift-cli-rhel9@sha256:74cb4b787c96ed07529b56c0b105d3deb6984cefa5b4cfa9afb9cc2306e0c9ea
-  name: hypershift-cli-rhel9
-- image: registry.redhat.io/multicluster-engine/hypershift-rhel9-operator@sha256:85781a54c6de794c19fab5c2c847fae5b3e6c9273fc1fd496f88c7dec369c2c2
-  name: hypershift-rhel9-operator
-- image: registry.redhat.io/multicluster-engine/image-based-install-rhel9@sha256:7aa7f690d462519f0dec7dcbe467f8d11b52624e681c9bf1e61f1858f50a3afc
-  name: image-based-install-rhel9
-- image: registry.redhat.io/multicluster-engine/kube-rbac-proxy-mce-rhel9@sha256:d14ff226caf9d57a93f49f354732bece9da256552f078bc6af01138dec2a38e7
-  name: kube-rbac-proxy-mce-rhel9
-- image: registry.redhat.io/multicluster-engine/managed-serviceaccount-rhel9@sha256:edc43469e214801aa9f2cb5a3565c4ae681509b8b68620eeaebbd8ec53823a3f
-  name: managed-serviceaccount-rhel9
-- image: registry.redhat.io/multicluster-engine/managedcluster-import-controller-rhel9@sha256:fea679b3711f840ec355a7d44a719a117a14fcce5fa07b63a418d5188ba452fc
-  name: managedcluster-import-controller-rhel9
-- image: registry.redhat.io/multicluster-engine/mce-capi-webhook-config-rhel9@sha256:b45dea47af9646524e0ffea7f3f2f05da034d2e63e8058fe4050f6858b2afcd9
-  name: mce-capi-webhook-config-rhel9
-- image: registry.redhat.io/multicluster-engine/multicloud-manager-rhel9@sha256:8128fd33dc463224a51ef2e098b5208df4a332f222bb82edd465d8f23d16fab6
-  name: multicloud-manager-rhel9
-- image: registry.redhat.io/multicluster-engine/must-gather-rhel9@sha256:f5f0cda9f83fef38620603916bd2dc71de2bef70006360c76fd155aa7073b877
-  name: must-gather-rhel9
-- image: registry.redhat.io/multicluster-engine/placement-rhel9@sha256:7d7c9e94bd6475649cd72b1fb13d6ee59cbc886657f5a079984d887976ef2242
-  name: placement-rhel9
-- image: registry.redhat.io/multicluster-engine/provider-credential-controller-rhel9@sha256:ffa2d912f9cb131fb93ac44872d665a5665250c37471de0e4251babbeff2cad1
-  name: provider-credential-controller-rhel9
-- image: registry.redhat.io/multicluster-engine/registration-operator-rhel9@sha256:c1c6c21f2ba33870553911a96d14b4c8fbb680f47c808d5e4cd27e5d87be9dd9
-  name: registration-operator-rhel9
-- image: registry.redhat.io/multicluster-engine/registration-rhel9@sha256:3f805df84742bc6bd90553110eea6a569aa16823041630f399c7a9ec328f44d6
-  name: registration-rhel9
-- image: registry.redhat.io/multicluster-engine/work-rhel9@sha256:808f65534ae9cca4940834f47cba5e71e75276bad660f63111557e758bafaea5
-  name: work-rhel9
-- image: registry.redhat.io/openshift4/ose-aws-cluster-api-controllers-rhel9@sha256:8914a0fb402c26e6a03e455eadeb0787c51e9b09f2d600c84e55195338107cc2
-  name: ose-aws-cluster-api-controllers-rhel9
-- image: registry.redhat.io/openshift4/ose-baremetal-cluster-api-controllers-rhel9@sha256:d2079bbbee753ae5ef9e70426113825a52517be544d490a13e7f7b3359b5fa3d
-  name: ose-baremetal-cluster-api-controllers-rhel9
-- image: registry.redhat.io/openshift4/ose-cluster-api-rhel9@sha256:24a0680aa9e72ea0a59834fcafaff4a500116044a5879e1444bddab8c36e7951
-  name: ose-cluster-api-rhel9
-- image: registry.redhat.io/rhel8/postgresql-12@sha256:35f610ea833205acb32c6e8bd8f9195920833a8ea83cf5866d5ff565fc1cd572
-  name: postgresql-12
 schema: olm.bundle
