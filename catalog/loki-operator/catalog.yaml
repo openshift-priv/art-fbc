@@ -51,9 +51,6 @@ entries:
 - name: loki-operator.v6.2.14
   replaces: loki-operator.v6.2.13
   skipRange: '>=6.0.0-0 <6.2.14'
-- name: loki-operator.v6.2.15
-  replaces: loki-operator.v6.2.14
-  skipRange: '>=6.0.0-0 <6.2.15'
 name: stable-6.2
 package: loki-operator
 schema: olm.channel
@@ -120,6 +117,9 @@ entries:
 - name: loki-operator.v6.5.4
   replaces: loki-operator.v6.5.3
   skipRange: '>=6.3.0-0 <6.5.4'
+- name: loki-operator.v6.5.5
+  replaces: loki-operator.v6.5.4
+  skipRange: '>=6.3.0-0 <6.5.5'
 name: stable-6.5
 package: loki-operator
 schema: olm.channel
@@ -43493,8 +43493,8 @@ relatedImages:
   name: opa-openshift-rhel9
 schema: olm.bundle
 ---
-image: registry.redhat.io/openshift-logging/loki-operator-bundle@sha256:7450bc25c1a9d33b42019664dd1f7b739b081d8c8c7f367a1684fc7507f447e9
-name: loki-operator.v6.2.15
+image: registry.redhat.io/openshift-logging/loki-operator-bundle@sha256:2fdf05181f7f698585ee13771b07a018e2d81f91ee532bacc83c39cf98f58af3
+name: loki-operator.v6.5.5
 package: loki-operator
 properties:
 - type: olm.gvk
@@ -43538,20 +43538,20 @@ properties:
     kind: RulerConfig
     version: v1beta1
 - type: olm.maxOpenShiftVersion
-  value: '4.20'
+  value: '4.22'
 - type: olm.package
   value:
     packageName: loki-operator
-    version: 6.2.15
+    version: 6.5.5
 - type: olm.csv.metadata
   value:
     annotations:
-      alm-examples: "[\n  {\n    \"apiVersion\": \"loki.grafana.com/v1\",\n    \"kind\": \"AlertingRule\",\n    \"metadata\": {\n      \"name\": \"alertingrule-sample\"\n    },\n    \"spec\": {\n      \"groups\": [\n        {\n          \"interval\": \"10m\",\n          \"name\": \"alerting-rules-group\",\n          \"rules\": [\n            {\n              \"alert\": \"HighPercentageError\",\n              \"annotations\": {\n                \"summary\": \"High request latency\"\n              },\n              \"expr\": \"sum(rate({app=\\\"foo\\\", env=\\\"production\\\"} |= \\\"error\\\" [5m])) by (job)\\n  /\\nsum(rate({app=\\\"foo\\\", env=\\\"production\\\"}[5m])) by (job)\\n  \\u003e 0.05\\n\",\n              \"for\": \"10m\",\n              \"labels\": {\n                \"severity\": \"page\"\n              }\n            },\n            {\n              \"alert\": \"HttpCredentialsLeaked\",\n              \"annotations\": {\n                \"message\": \"{{ $labels.job }} is leaking http basic auth credentials.\"\n              },\n              \"expr\": \"sum by (cluster, job, pod) (count_over_time({namespace=\\\"prod\\\"} |~ \\\"http(s?)://(\\\\\\\\w+):(\\\\\\\\w+)@\\\" [5m]) \\u003e 0)\",\n              \"for\": \"10m\",\n              \"labels\": {\n                \"severity\": \"critical\"\n              }\n            }\n          ]\n        }\n      ],\n      \"tenantID\": \"test-tenant\"\n    }\n  },\n  {\n    \"apiVersion\": \"loki.grafana.com/v1\",\n    \"kind\": \"LokiStack\",\n    \"metadata\": {\n      \"name\": \"lokistack-sample\"\n    },\n    \"spec\": {\n      \"size\": \"1x.small\",\n      \"storage\": {\n        \"secret\": {\n          \"name\": \"test\"\n        }\n      },\n      \"storageClassName\": \"standard\"\n    }\n  },\n  {\n    \"apiVersion\": \"loki.grafana.com/v1\",\n    \"kind\": \"RecordingRule\",\n    \"metadata\": {\n      \"name\": \"recordingrule-sample\"\n    },\n    \"spec\": {\n      \"groups\": [\n        {\n          \"interval\": \"10m\",\n          \"name\": \"recording-rules-group\",\n          \"rules\": [\n            {\n              \"expr\": \"sum(rate({container=\\\"myservice\\\"}[10m]))\\n\",\n              \"record\": \"myservice:requests:rate10m\"\n            },\n            {\n              \"expr\": \"sum(rate({container=\\\"otherservice\\\"}[1m]))\\n\",\n              \"record\": \"otherservice:requests:rate1m\"\n            }\n          ]\n        }\n      ],\n      \"tenantID\": \"test-tenant\"\n    }\n  },\n  {\n    \"apiVersion\": \"loki.grafana.com/v1\",\n    \"kind\": \"RulerConfig\",\n    \"metadata\": {\n      \"name\": \"rulerconfig-sample\"\n    },\n    \"spec\": {\n      \"alertmanager\": {\n        \"discovery\": {\n          \"enableSRV\": true,\n          \"refreshInterval\": \"1m\"\n        },\n        \"enableV2\": true,\n        \"endpoints\": [\n          \"http://alertmanager-host1.mycompany.org\",\n          \"http://alertmanager-host2.mycompany.org\"\n        ],\n        \"externalLabels\": {\n          \"environment\": \"production\",\n          \"region\": \"us-east-2\"\n        },\n        \"externalUrl\": \"http://www.mycompany.org/alerts\",\n        \"notificationQueue\": {\n          \"capacity\": 1000,\n          \"forGracePeriod\": \"10m\",\n          \"forOutageTolerance\": \"1h\",\n          \"resendDelay\": \"1m\",\n          \"timeout\": \"30s\"\n        }\n      },\n      \"evaluationInterval\": \"1m\",\n      \"pollInterval\": \"1m\",\n      \"remoteWrite\": {\n        \"client\": {\n          \"authorization\": \"basic\",\n          \"authorizationSecretName\": \"my-secret-resource\",\n          \"name\": \"remote-write-log-metrics\",\n          \"proxyUrl\": \"http://proxy-host.mycompany.org\",\n          \"relabelConfigs\": [\n            {\n              \"action\": \"replace\",\n              \"regex\": \"ALERTS.*\",\n              \"replacement\": \"$1\",\n              \"separator\": \"\",\n              \"sourceLabels\": [\n                \"labelc\",\n                \"labeld\"\n              ],\n              \"targetLabel\": \"labelnew\"\n            }\n          ],\n          \"timeout\": \"30s\",\n          \"url\": \"http://remote-write-host.mycompany.org\"\n        },\n        \"enabled\": true,\n        \"refreshPeriod\": \"10s\"\n      }\n    }\n  }\n]"
+      alm-examples: "[\n  {\n    \"apiVersion\": \"loki.grafana.com/v1\",\n    \"kind\": \"AlertingRule\",\n    \"metadata\": {\n      \"name\": \"alertingrule-sample\"\n    },\n    \"spec\": {\n      \"groups\": [\n        {\n          \"interval\": \"10m\",\n          \"name\": \"alerting-rules-group\",\n          \"rules\": [\n            {\n              \"alert\": \"HighPercentageError\",\n              \"annotations\": {\n                \"description\": \"Application {{ $labels.job }} in namespace example-namespace has an error rate above 5% for more than 10 minutes.\",\n                \"summary\": \"High error rate detected\"\n              },\n              \"expr\": \"sum(rate({app=\\\"foo\\\", env=\\\"production\\\", kubernetes_namespace_name=\\\"example-namespace\\\"} |= \\\"error\\\" [5m])) by (job)\\n  /\\nsum(rate({app=\\\"foo\\\", env=\\\"production\\\", kubernetes_namespace_name=\\\"example-namespace\\\"}[5m])) by (job)\\n  \\u003e 0.05\\n\",\n              \"for\": \"10m\",\n              \"labels\": {\n                \"severity\": \"warning\"\n              }\n            },\n            {\n              \"alert\": \"HttpCredentialsLeaked\",\n              \"annotations\": {\n                \"description\": \"Application {{ $labels.job }} in pod {{ $labels.pod }} is leaking HTTP basic auth credentials in logs.\",\n                \"summary\": \"HTTP credentials leaked in logs\"\n              },\n              \"expr\": \"sum by (cluster, job, pod) (count_over_time({kubernetes_namespace_name=\\\"example-namespace\\\"} |~ \\\"http(s?)://(\\\\\\\\w+):(\\\\\\\\w+)@\\\" [5m]) \\u003e 0)\",\n              \"for\": \"10m\",\n              \"labels\": {\n                \"severity\": \"critical\"\n              }\n            }\n          ]\n        }\n      ],\n      \"tenantID\": \"application\"\n    }\n  },\n  {\n    \"apiVersion\": \"loki.grafana.com/v1\",\n    \"kind\": \"LokiStack\",\n    \"metadata\": {\n      \"name\": \"lokistack-sample\"\n    },\n    \"spec\": {\n      \"size\": \"1x.small\",\n      \"storage\": {\n        \"secret\": {\n          \"name\": \"test\"\n        }\n      },\n      \"storageClassName\": \"standard\"\n    }\n  },\n  {\n    \"apiVersion\": \"loki.grafana.com/v1\",\n    \"kind\": \"RecordingRule\",\n    \"metadata\": {\n      \"name\": \"recordingrule-sample\"\n    },\n    \"spec\": {\n      \"groups\": [\n        {\n          \"interval\": \"10m\",\n          \"name\": \"recording-rules-group\",\n          \"rules\": [\n            {\n              \"expr\": \"sum(rate({container=\\\"myservice\\\"}[10m]))\\n\",\n              \"record\": \"myservice:requests:rate10m\"\n            },\n            {\n              \"expr\": \"sum(rate({container=\\\"otherservice\\\"}[1m]))\\n\",\n              \"record\": \"otherservice:requests:rate1m\"\n            }\n          ]\n        }\n      ],\n      \"tenantID\": \"test-tenant\"\n    }\n  },\n  {\n    \"apiVersion\": \"loki.grafana.com/v1\",\n    \"kind\": \"RulerConfig\",\n    \"metadata\": {\n      \"name\": \"rulerconfig-sample\"\n    },\n    \"spec\": {\n      \"alertmanager\": {\n        \"discovery\": {\n          \"enableSRV\": true,\n          \"refreshInterval\": \"1m\"\n        },\n        \"enableV2\": true,\n        \"endpoints\": [\n          \"http://alertmanager-host1.mycompany.org\",\n          \"http://alertmanager-host2.mycompany.org\"\n        ],\n        \"externalLabels\": {\n          \"environment\": \"production\",\n          \"region\": \"us-east-2\"\n        },\n        \"externalUrl\": \"http://www.mycompany.org/alerts\",\n        \"notificationQueue\": {\n          \"capacity\": 1000,\n          \"forGracePeriod\": \"10m\",\n          \"forOutageTolerance\": \"1h\",\n          \"resendDelay\": \"1m\",\n          \"timeout\": \"30s\"\n        }\n      },\n      \"evaluationInterval\": \"1m\",\n      \"pollInterval\": \"1m\",\n      \"remoteWrite\": {\n        \"client\": {\n          \"authorization\": \"basic\",\n          \"authorizationSecretName\": \"my-secret-resource\",\n          \"name\": \"remote-write-log-metrics\",\n          \"proxyUrl\": \"http://proxy-host.mycompany.org\",\n          \"relabelConfigs\": [\n            {\n              \"action\": \"replace\",\n              \"regex\": \"ALERTS.*\",\n              \"replacement\": \"$1\",\n              \"separator\": \"\",\n              \"sourceLabels\": [\n                \"labelc\",\n                \"labeld\"\n              ],\n              \"targetLabel\": \"labelnew\"\n            }\n          ],\n          \"timeout\": \"30s\",\n          \"url\": \"http://remote-write-host.mycompany.org\"\n        },\n        \"enabled\": true,\n        \"refreshPeriod\": \"10s\"\n      }\n    }\n  }\n]"
       capabilities: Full Lifecycle
-      categories: OpenShift Optional, Logging & Tracing
+      categories: OpenShift Optional, Logging & Tracing, Observability
       certified: 'false'
-      containerImage: registry.redhat.io/openshift-logging/loki-rhel9-operator@sha256:510822418eaab10a0a83ecf5ca88711bbe223c36e263a2bd244acc7f5a8da031
-      createdAt: '2026-11-30T18:04:38Z'
+      containerImage: registry.redhat.io/openshift-logging/loki-rhel9-operator@sha256:c0276eb7ce79b79912618f9e3b89e1cb2442400bbc359e63c9fffe66e3f58eeb
+      createdAt: '2026-03-06T12:58:07Z'
       description: "The Loki Operator for OCP provides a means for configuring and managing a Loki stack for cluster logging.\n## Prerequisites and Requirements\n### Loki Operator Namespace\nThe Loki Operator must be deployed to the global operator group namespace `openshift-operators-redhat`.\n### Memory Considerations\nLoki is a memory intensive application.  The initial\nset of OCP nodes may not be large enough to support the Loki stack.  Additional OCP nodes must be added\nto the OCP cluster if you desire to run with the recommended (or better) memory.\n"
       features.operators.openshift.io/disconnected: 'true'
       features.operators.openshift.io/fips-compliant: 'true'
@@ -43560,7 +43560,7 @@ properties:
       features.operators.openshift.io/token-auth-aws: 'true'
       features.operators.openshift.io/token-auth-azure: 'true'
       features.operators.openshift.io/token-auth-gcp: 'true'
-      olm.skipRange: '>=6.0.0-0 <6.2.15'
+      olm.skipRange: '>=6.3.0-0 <6.5.5'
       operatorframework.io/cluster-monitoring: 'true'
       operatorframework.io/suggested-namespace: openshift-operators-redhat
       operators.openshift.io/valid-subscription: '["OpenShift Kubernetes Engine", "OpenShift Container Platform", "OpenShift Platform Plus"]'
@@ -43954,6 +43954,14 @@ properties:
           x-descriptors:
           - urn:alm:descriptor:com.tectonic.ui:select:Managed
           - urn:alm:descriptor:com.tectonic.ui:select:Unmanaged
+        - description: "NetworkPolicies defines the NetworkPolicies configuration for LokiStack components.\nWhen enabled, the operator creates NetworkPolicies to control ingress/egress between\nLoki components and related services."
+          displayName: Network Policies
+          path: networkPolicies
+        - description: RuleSet determines which of the pre-defined sets of NetworkPolicy rules is used for this LokiStack.
+          displayName: Network Policy Rule-Set
+          path: networkPolicies.ruleSet
+          x-descriptors:
+          - urn:alm:descriptor:com.tectonic.ui:text
         - description: Proxy defines the spec for the object proxy to configure cluster proxy information.
           displayName: Cluster Proxy
           path: proxy
@@ -44163,6 +44171,11 @@ properties:
           path: template.ruler.replicas
           x-descriptors:
           - urn:alm:descriptor:com.tectonic.ui:hidden
+        - description: "When UseRequestsAsLimits is true, the operand Pods are configured to have resource limits equal to the resource\nrequests. This imposes a hard limit on resource usage of the LokiStack, but limits its ability to react to load\nspikes, whether on the ingestion or query side.\n\nNote: This is currently a tech-preview feature."
+          displayName: Use resource requests as limits
+          path: template.useRequestsAsLimits
+          x-descriptors:
+          - urn:alm:descriptor:com.tectonic.ui:booleanSwitch
         - description: Tenants defines the per-tenant authentication and authorization spec for the lokistack-gateway component.
           displayName: Tenants Configuration
           path: tenants
@@ -44232,6 +44245,66 @@ properties:
         - description: Roles defines a set of permissions to interact with a tenant.
           displayName: Static Roles
           path: tenants.authorization.roles
+        - description: "DisableIngress disables automatic creation of external access resources (Route / Ingress).\nWhen true, no Route or Ingress will be created for the gateway."
+          displayName: Disable Ingress
+          path: tenants.disableIngress
+          x-descriptors:
+          - urn:alm:descriptor:com.tectonic.ui:booleanSwitch
+        - description: Gateway defines the configuration specific to Gateway server
+          displayName: Gateway
+          path: tenants.gateway
+        - description: TLS defines the TLS configuration for the Gateway server.
+          displayName: TLS
+          path: tenants.gateway.tls
+        - description: CA can be used to specify a custom list of trusted certificate authorities.
+          displayName: Certificate Authority Bundle
+          path: tenants.gateway.tls.ca
+        - description: ConfigMapName contains the name of the ConfigMap containing the referenced value.
+          displayName: ConfigMap Name
+          path: tenants.gateway.tls.ca.configMapName
+          x-descriptors:
+          - urn:alm:descriptor:com.tectonic.ui:text
+        - description: Name of the key used to get the value in either the referenced ConfigMap or Secret.
+          displayName: Key Name
+          path: tenants.gateway.tls.ca.key
+          x-descriptors:
+          - urn:alm:descriptor:com.tectonic.ui:text
+        - description: SecretName contains the name of the Secret containing the referenced value.
+          displayName: Secret Name
+          path: tenants.gateway.tls.ca.secretName
+          x-descriptors:
+          - urn:alm:descriptor:com.tectonic.ui:text
+        - description: Certificate points to the server certificate to use.
+          displayName: Certificate
+          path: tenants.gateway.tls.certificate
+        - description: ConfigMapName contains the name of the ConfigMap containing the referenced value.
+          displayName: ConfigMap Name
+          path: tenants.gateway.tls.certificate.configMapName
+          x-descriptors:
+          - urn:alm:descriptor:com.tectonic.ui:text
+        - description: Name of the key used to get the value in either the referenced ConfigMap or Secret.
+          displayName: Key Name
+          path: tenants.gateway.tls.certificate.key
+          x-descriptors:
+          - urn:alm:descriptor:com.tectonic.ui:text
+        - description: SecretName contains the name of the Secret containing the referenced value.
+          displayName: Secret Name
+          path: tenants.gateway.tls.certificate.secretName
+          x-descriptors:
+          - urn:alm:descriptor:com.tectonic.ui:text
+        - description: PrivateKey points to the private key of the server certificate.
+          displayName: Private Key
+          path: tenants.gateway.tls.privateKey
+        - description: Key contains the name of the key inside the referenced Secret.
+          displayName: Key Name
+          path: tenants.gateway.tls.privateKey.key
+          x-descriptors:
+          - urn:alm:descriptor:com.tectonic.ui:text
+        - description: SecretName contains the name of the Secret containing the referenced value.
+          displayName: Secret Name
+          path: tenants.gateway.tls.privateKey.secretName
+          x-descriptors:
+          - urn:alm:descriptor:com.tectonic.ui:text
         - description: Mode defines the mode in which lokistack-gateway component will be configured.
           displayName: Mode
           path: tenants.mode
@@ -44249,9 +44322,9 @@ properties:
         - description: OTLP contains settings for ingesting data using OTLP in the OpenShift tenancy mode.
           displayName: OpenTelemetry Protocol
           path: tenants.openshift.otlp
-        - description: "DisableRecommendedAttributes can be used to reduce the number of attributes used as stream labels.\n\nEnabling this setting removes the \"recommended attributes\" from the generated Loki configuration. This will cause\nsome stream labels to disappear from the index, potentially making queries more expensive and less performant.\n\nNote that there is a set of \"required attributes\", needed for OpenShift Logging to work properly. Those will be\nadded to the configuration, even if this field is set to true.\n\nThis option is supposed to be combined with a custom attribute configuration listing the stream labels that\nshould continue to exist."
-          displayName: Disable recommended OTLP attributes
-          path: tenants.openshift.otlp.disableRecommendedAttributes
+        - description: "EnableConsoleLabels can be used to add a set of additional stream labels to the OTLP input. These labels are\ncurrently used by the logs console in OpenShift.\n\nThis is not different from manually adding some or all of the attributes to the set of stream labels using the\nnormal OTLP configuration.\n\nThe additional attributes which are converted to stream labels are:\n\n - k8s.container.name\n - k8s.cronjob.name\n - k8s.daemonset.name\n - k8s.deployment.name\n - k8s.job.name\n - k8s.node.name\n - k8s.pod.name\n - k8s.statefulset.name\n - kubernetes.container_name\n - kubernetes.host\n - kubernetes.pod_name\n - service.name\n\nSee also: https://github.com/rhobs/observability-data-model/blob/main/cluster-logging.md#attributes"
+          displayName: Enable Console labels
+          path: tenants.openshift.otlp.enableConsoleLabels
         statusDescriptors:
         - description: Distributor is a map to the per pod status of the distributor deployment
           displayName: Distributor
@@ -44772,14 +44845,14 @@ properties:
     provider:
       name: Red Hat
 relatedImages:
-- image: registry.redhat.io/openshift-logging/loki-operator-bundle@sha256:7450bc25c1a9d33b42019664dd1f7b739b081d8c8c7f367a1684fc7507f447e9
-  name: ''
-- image: registry.redhat.io/openshift-logging/logging-loki-rhel9@sha256:9885f2af9fba4bf5bbff141312ba8b6f638e9cf45b7fadf681d52774b42f4095
+- image: registry.redhat.io/openshift-logging/logging-loki-rhel9@sha256:993f0474391b5a399ed36f2f961bfe93d482cf3abc385877721bbc5a8816bfbf
   name: logging-loki-rhel9
-- image: registry.redhat.io/openshift-logging/loki-rhel9-operator@sha256:510822418eaab10a0a83ecf5ca88711bbe223c36e263a2bd244acc7f5a8da031
+- image: registry.redhat.io/openshift-logging/loki-operator-bundle@sha256:2fdf05181f7f698585ee13771b07a018e2d81f91ee532bacc83c39cf98f58af3
+  name: ''
+- image: registry.redhat.io/openshift-logging/loki-rhel9-operator@sha256:c0276eb7ce79b79912618f9e3b89e1cb2442400bbc359e63c9fffe66e3f58eeb
   name: loki-rhel9-operator
-- image: registry.redhat.io/openshift-logging/lokistack-gateway-rhel9@sha256:7c2d4b4f8f2eb81c77aa85e8a951903e30c73e3c4a6aca4ba7e6e1344759bf8c
+- image: registry.redhat.io/openshift-logging/lokistack-gateway-rhel9@sha256:be8556afbdf40be533ab9181e690b666dbda25e30bc7805cdc09bf0ea48a589d
   name: lokistack-gateway-rhel9
-- image: registry.redhat.io/openshift-logging/opa-openshift-rhel9@sha256:f81c87f9e8d35cde0ddd1727a4ff061baab9b944ead43c9a203ea17ba326fb1f
+- image: registry.redhat.io/openshift-logging/opa-openshift-rhel9@sha256:d0ef6a063c2719127c4a889cf20aae7f72df4e71b5d6db3be744013bca3e794a
   name: opa-openshift-rhel9
 schema: olm.bundle
