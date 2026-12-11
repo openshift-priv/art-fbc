@@ -20,3 +20,14 @@ COPY --from=builder /tmp/cache /tmp/cache
 # Set FBC-specific label for the location of the FBC root directory
 # in the image
 LABEL operators.operatorframework.io.index.configs.v1=/configs
+ENV __doozer_group=openshift-4.21
+ENV __doozer_key=clusterresourceoverride-operator
+ENV __doozer_version=4.21.0
+ENV __doozer_release=20261211103753
+ENV __doozer_bundle_nvrs=ose-clusterresourceoverride-operator-metadata-container-v4.21.0.202612101525.p2.g6211034.assembly.stream.el9-1
+LABEL io.openshift.build.source-location=https://github.com/openshift/cluster-resource-override-admission-operator
+LABEL io.openshift.build.commit.id=6211034266e42f1bf2c96f303a61c705729eca9b
+LABEL com.redhat.art.name=clusterresourceoverride-operator-fbc
+LABEL com.redhat.art.nvr=clusterresourceoverride-operator-fbc-4.21.0-20261211103753
+LABEL com.redhat.art.bundle.pullspec=registry.redhat.io/openshift4/ose-clusterresourceoverride-operator-bundle@sha256:fbecd1f8bd1f237304bf7b7b2108fdf7b2b86245ec7855c4aa6e8d1bd67ba780
+LABEL com.redhat.art.private-fixes=false
