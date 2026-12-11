@@ -20,14 +20,3 @@ COPY --from=builder /tmp/cache /tmp/cache
 # Set FBC-specific label for the location of the FBC root directory
 # in the image
 LABEL operators.operatorframework.io.index.configs.v1=/configs
-ENV __doozer_group=openshift-4.22
-ENV __doozer_key=vertical-pod-autoscaler-operator
-ENV __doozer_version=4.22.0
-ENV __doozer_release=20261211083843
-ENV __doozer_bundle_nvrs=ose-vertical-pod-autoscaler-operator-metadata-container-v4.22.0.202612081239.p2.g6b7db56.assembly.stream.el9-2
-LABEL io.openshift.build.source-location=https://github.com/openshift/vertical-pod-autoscaler-operator
-LABEL io.openshift.build.commit.id=6b7db56f5054193565dedb5ed4aa71cb8d719d37
-LABEL com.redhat.art.name=vertical-pod-autoscaler-operator-fbc
-LABEL com.redhat.art.nvr=vertical-pod-autoscaler-operator-fbc-4.22.0-20261211083843
-LABEL com.redhat.art.bundle.pullspec=registry.redhat.io/openshift4/ose-vertical-pod-autoscaler-operator-bundle@sha256:aefa5c7affb60ce8bae07d905af231f5ae2bc69d536c8934cd43d786cf426c30
-LABEL com.redhat.art.private-fixes=false
