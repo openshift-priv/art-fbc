@@ -20,3 +20,14 @@ COPY --from=builder /tmp/cache /tmp/cache
 # Set FBC-specific label for the location of the FBC root directory
 # in the image
 LABEL operators.operatorframework.io.index.configs.v1=/configs
+ENV __doozer_group=openshift-4.22
+ENV __doozer_key=local-storage-operator
+ENV __doozer_version=4.22.0
+ENV __doozer_release=20261211095644
+ENV __doozer_bundle_nvrs=local-storage-operator-metadata-container-v4.22.0.202612110727.p2.g01fd169.assembly.stream.el9-1
+LABEL io.openshift.build.source-location=https://github.com/openshift/local-storage-operator
+LABEL io.openshift.build.commit.id=01fd16989bc7b9c12063ab82421c02f31fefa386
+LABEL com.redhat.art.name=local-storage-operator-fbc
+LABEL com.redhat.art.nvr=local-storage-operator-fbc-4.22.0-20261211095644
+LABEL com.redhat.art.bundle.pullspec=registry.redhat.io/openshift4/ose-local-storage-operator-bundle@sha256:610948a5c096df84cedcd7a94d8181ad931b5ce93f362c1d5339721ce8ec05d3
+LABEL com.redhat.art.private-fixes=false
