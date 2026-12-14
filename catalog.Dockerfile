@@ -21,8 +21,8 @@ COPY --from=builder /tmp/cache /tmp/cache
 # in the image
 LABEL operators.operatorframework.io.index.configs.v1=/configs
 LABEL com.redhat.art.name=acm-fbc-unified
-LABEL com.redhat.art.nvr=acm-fbc-unified-4.21-20261214130038168339.ocp4.21
+LABEL com.redhat.art.nvr=acm-fbc-unified-4.21-20261214172738528181.ocp4.21
 ENV __doozer_group=acm-2.16
 ENV __doozer_version=4.21
-ENV __doozer_release=20261214130038168339.ocp4.21
+ENV __doozer_release=20261214172738528181.ocp4.21
 ENV __doozer_bundle_nvrs=acm-multiclusterhub-operator-metadata-container-2.16.8.202612081323.p2.gc9f865f.assembly.stream.el9-1,acm-multiclusterhub-operator-metadata-container-2.17.6.202612090716.p2.ga77981e.assembly.stream.el9-1
