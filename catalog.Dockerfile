@@ -21,8 +21,8 @@ COPY --from=builder /tmp/cache /tmp/cache
 # in the image
 LABEL operators.operatorframework.io.index.configs.v1=/configs
 LABEL com.redhat.art.name=mce-fbc-unified
-LABEL com.redhat.art.nvr=mce-fbc-unified-4.13-20261212181046670746.ocp4.13
+LABEL com.redhat.art.nvr=mce-fbc-unified-4.13-20261214125846004496.ocp4.13
 ENV __doozer_group=mce-2.6
 ENV __doozer_version=4.13
-ENV __doozer_release=20261212181046670746.ocp4.13
+ENV __doozer_release=20261214125846004496.ocp4.13
 ENV __doozer_bundle_nvrs=mce-backplane-operator-metadata-container-2.6.17.202612110312.p2.g5de9128.assembly.stream.el9-1
