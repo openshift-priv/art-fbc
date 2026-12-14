@@ -20,3 +20,14 @@ COPY --from=builder /tmp/cache /tmp/cache
 # Set FBC-specific label for the location of the FBC root directory
 # in the image
 LABEL operators.operatorframework.io.index.configs.v1=/configs
+ENV __doozer_group=mce-5.1
+ENV __doozer_key=backplane-operator
+ENV __doozer_version=5.1.0
+ENV __doozer_release=20261214040636.ocp5.0
+ENV __doozer_bundle_nvrs=mce-backplane-operator-metadata-container-5.1.0.202612140214.p2.gcfcccfb.assembly.stream.el9-1
+LABEL io.openshift.build.source-location=https://github.com/stolostron/backplane-operator
+LABEL io.openshift.build.commit.id=cfcccfb0473492bc9bb1463aa699f56086496d59
+LABEL com.redhat.art.name=backplane-operator-fbc
+LABEL com.redhat.art.nvr=backplane-operator-fbc-5.1.0-20261214040636.ocp5.0
+LABEL com.redhat.art.bundle.pullspec=registry.redhat.io/multicluster-engine/mce-operator-bundle@sha256:df3dcca531af6458579d8631f7c3cf559d48c1a48f067e4c67a74ba42fab08f7
+LABEL com.redhat.art.private-fixes=false
