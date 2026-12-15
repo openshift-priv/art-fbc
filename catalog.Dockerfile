@@ -21,8 +21,8 @@ COPY --from=builder /tmp/cache /tmp/cache
 # in the image
 LABEL operators.operatorframework.io.index.configs.v1=/configs
 LABEL com.redhat.art.name=acm-fbc-unified
-LABEL com.redhat.art.nvr=acm-fbc-unified-4.19-20261214172609929808.ocp4.19
+LABEL com.redhat.art.nvr=acm-fbc-unified-4.19-20261215133110761793.ocp4.19
 ENV __doozer_group=acm-2.13
 ENV __doozer_version=4.19
-ENV __doozer_release=20261214172609929808.ocp4.19
-ENV __doozer_bundle_nvrs=acm-multiclusterhub-operator-metadata-container-2.13.16.202612082004.p2.g7706738.assembly.stream.el9-1,acm-multiclusterhub-operator-metadata-container-2.14.8.202612100709.p2.gf3c8415.assembly.stream.el9-1,acm-multiclusterhub-operator-metadata-container-2.16.8.202612081323.p2.gc9f865f.assembly.stream.el9-1,acm-multiclusterhub-operator-metadata-container-2.17.6.202612090716.p2.ga77981e.assembly.stream.el9-1
+ENV __doozer_release=20261215133110761793.ocp4.19
+ENV __doozer_bundle_nvrs=acm-multiclusterhub-operator-metadata-container-2.13.16.202612141812.p2.g2eaaad5.assembly.stream.el9-1,acm-multiclusterhub-operator-metadata-container-2.14.8.202612141411.p2.gf3c8415.assembly.stream.el9-1,acm-multiclusterhub-operator-metadata-container-2.15.0.202612142012.p2.gf1abbb1.assembly.stream.el9-1,acm-multiclusterhub-operator-metadata-container-2.16.8.202612141512.p2.gc9f865f.assembly.stream.el9-1,acm-multiclusterhub-operator-metadata-container-2.17.6.202612141512.p2.ga77981e.assembly.stream.el9-1
