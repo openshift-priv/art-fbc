@@ -7,14 +7,14 @@ name: nfd
 schema: olm.package
 ---
 entries:
-- name: nfd.v5.0.0
-  skipRange: '>=4.9.0 <5.0.0'
+- name: nfd.4.23.0-202612051737
+  skipRange: '>=4.9.0 <4.23.0-202612051737'
 name: stable
 package: nfd
 schema: olm.channel
 ---
-image: registry.redhat.io/openshift4/ose-cluster-nfd-operator-bundle@sha256:a4422a39d8fabda0dda57ee08dd2812355b658ae8ea7f18d65efc16d289e023a
-name: nfd.v5.0.0
+image: registry.redhat.io/openshift4/ose-cluster-nfd-operator-bundle@sha256:263745458ed43e079abbe23af6c865e1533f8c278dc90817448648b5e15b4556
+name: nfd.4.23.0-202612051737
 package: nfd
 properties:
 - type: olm.gvk
@@ -50,14 +50,14 @@ properties:
 - type: olm.package
   value:
     packageName: nfd
-    version: 5.0.0
+    version: 4.23.0-202612051737
 - type: olm.csv.metadata
   value:
     annotations:
       alm-examples: "[\n  {\n    \"apiVersion\": \"nfd.k8s-sigs.io/v1alpha1\",\n    \"kind\": \"NodeFeatureRule\",\n    \"metadata\": {\n      \"name\": \"my-sample-rule-object\"\n    },\n    \"spec\": {\n      \"rules\": [\n        {\n          \"labels\": {\n            \"my-sample-feature\": \"true\"\n          },\n          \"matchFeatures\": [\n            {\n              \"feature\": \"kernel.loadedmodule\",\n              \"matchExpressions\": {\n                \"dummy\": {\n                  \"op\": \"Exists\"\n                }\n              }\n            },\n            {\n              \"feature\": \"kernel.config\",\n              \"matchExpressions\": {\n                \"X86\": {\n                  \"op\": \"In\",\n                  \"value\": [\n                    \"y\"\n                  ]\n                }\n              }\n            }\n          ],\n          \"name\": \"my sample rule\"\n        }\n      ]\n    }\n  },\n  {\n    \"apiVersion\": \"nfd.openshift.io/v1\",\n    \"kind\": \"NodeFeatureDiscovery\",\n    \"metadata\": {\n      \"name\": \"nfd-instance\",\n      \"namespace\": \"openshift-nfd\"\n    },\n    \"spec\": {\n      \"operand\": {\n        \"imagePullPolicy\": \"IfNotPresent\",\n        \"servicePort\": 12000\n      },\n      \"workerConfig\": {\n        \"configData\": \"core:\\n#  labelWhiteList:\\n#  noPublish: false\\n  sleepInterval: 60s\\n#  sources: [all]\\n#  klog:\\n#    addDirHeader: false\\n#    alsologtostderr: false\\n#    logBacktraceAt:\\n#    logtostderr: true\\n#    skipHeaders: false\\n#    stderrthreshold: 2\\n#    v: 0\\n#    vmodule:\\n##   NOTE: the following options are not dynamically run-time \\n##          configurable and require a nfd-worker restart to take effect\\n##          after being changed\\n#    logDir:\\n#    logFile:\\n#    logFileMaxSize: 1800\\n#    skipLogHeaders: false\\nsources:\\n#  cpu:\\n#    cpuid:\\n##     NOTE: whitelist has priority over blacklist\\n#      attributeBlacklist:\\n#        - \\\"BMI1\\\"\\n#        - \\\"BMI2\\\"\\n#        - \\\"CLMUL\\\"\\n#        - \\\"CMOV\\\"\\n#        - \\\"CX16\\\"\\n#        - \\\"ERMS\\\"\\n#        - \\\"F16C\\\"\\n#        - \\\"HTT\\\"\\n#        - \\\"LZCNT\\\"\\n#        - \\\"MMX\\\"\\n#        - \\\"MMXEXT\\\"\\n#        - \\\"NX\\\"\\n#        - \\\"POPCNT\\\"\\n#        - \\\"RDRAND\\\"\\n#        - \\\"RDSEED\\\"\\n#        - \\\"RDTSCP\\\"\\n#        - \\\"SGX\\\"\\n#        - \\\"SSE\\\"\\n#        - \\\"SSE2\\\"\\n#        - \\\"SSE3\\\"\\n#        - \\\"SSE4.1\\\"\\n#        - \\\"SSE4.2\\\"\\n#        - \\\"SSSE3\\\"\\n#      attributeWhitelist:\\n#  kernel:\\n#    kconfigFile: \\\"/path/to/kconfig\\\"\\n#    configOpts:\\n#      - \\\"NO_HZ\\\"\\n#      - \\\"X86\\\"\\n#      - \\\"DMI\\\"\\n  pci:\\n    deviceClassWhitelist:\\n      - \\\"0200\\\"\\n      - \\\"03\\\"\\n      - \\\"12\\\"\\n    deviceLabelFields:\\n#      - \\\"class\\\"\\n      - \\\"vendor\\\"\\n#      - \\\"device\\\"\\n#      - \\\"subsystem_vendor\\\"\\n#      - \\\"subsystem_device\\\"\\n#  usb:\\n#    deviceClassWhitelist:\\n#      - \\\"0e\\\"\\n#      - \\\"ef\\\"\\n#      - \\\"fe\\\"\\n#      - \\\"ff\\\"\\n#    deviceLabelFields:\\n#      - \\\"class\\\"\\n#      - \\\"vendor\\\"\\n#      - \\\"device\\\"\\n#  custom:\\n#    - name: \\\"my.kernel.feature\\\"\\n#      matchOn:\\n#        - loadedKMod: [\\\"example_kmod1\\\", \\\"example_kmod2\\\"]\\n#    - name: \\\"my.pci.feature\\\"\\n#      matchOn:\\n#        - pciId:\\n#            class: [\\\"0200\\\"]\\n#            vendor: [\\\"15b3\\\"]\\n#            device: [\\\"1014\\\", \\\"1017\\\"]\\n#        - pciId :\\n#            vendor: [\\\"8086\\\"]\\n#            device: [\\\"1000\\\", \\\"1100\\\"]\\n#    - name: \\\"my.usb.feature\\\"\\n#      matchOn:\\n#        - usbId:\\n#          class: [\\\"ff\\\"]\\n#          vendor: [\\\"03e7\\\"]\\n#          device: [\\\"2485\\\"]\\n#        - usbId:\\n#          class: [\\\"fe\\\"]\\n#          vendor: [\\\"1a6e\\\"]\\n#          device: [\\\"089a\\\"]\\n#    - name: \\\"my.combined.feature\\\"\\n#      matchOn:\\n#        - pciId:\\n#            vendor: [\\\"15b3\\\"]\\n#            device: [\\\"1014\\\", \\\"1017\\\"]\\n#          loadedKMod : [\\\"vendor_kmod1\\\", \\\"vendor_kmod2\\\"]\\n\"\n      }\n    }\n  }\n]"
       capabilities: Deep Insights
       categories: Integration & Delivery,OpenShift Optional
-      containerImage: registry.redhat.io/openshift4/ose-cluster-nfd-rhel9-operator@sha256:f47533102512b9f0060932f501015bde928f448822496c65a808056963ad9a01
+      containerImage: registry.redhat.io/openshift4/ose-cluster-nfd-rhel9-operator@sha256:392fc14893b7cc533c15bb5408b6c96f6a836f3e20f1250b5a32388e238d05c1
       createdAt: '2026-03-15T14:13:57Z'
       description: "The Node Feature Discovery Operator manages the detection of hardware features and configuration in a Kubernetes cluster by labeling the nodes with hardware-specific information. The Node Feature Discovery (NFD) will label the host with node-specific attributes, like PCI cards, kernel, or OS version, and many more.\n\nNFD consists  of the following software components:\n\nThe NFD Operator is based on the Operator Framework an open source toolkit to manage Kubernetes native applications, called Operators, in an effective, automated, and scalable way.\n\n##NFD-Master\nNFD-Master is the daemon responsible for communication towards the Kubernetes API. That is, it receives labeling requests from the worker and modifies node objects accordingly.\n\n##NFD-Worker\nNFD-Worker is a daemon responsible for feature detection. It then communicates the information to nfd-master which does the actual node labeling. One instance of nfd-worker is supposed to be running on each node of the cluster.\n\n##NFD-Topology-Updater\nNFD-Topology-Updater is a daemon responsible for examining allocated resources on a worker node to account for resources available to be allocated to new pod on a per-zone basis (where a zone can be a NUMA node). It then communicates the information to nfd-master which does the NodeResourceTopology CR creation corresponding to all the nodes in the cluster. One instance of nfd-topology-updater is supposed to be running on each node of the cluster."
       features.operators.openshift.io/cnf: 'false'
@@ -70,7 +70,7 @@ properties:
       features.operators.openshift.io/token-auth-aws: 'false'
       features.operators.openshift.io/token-auth-azure: 'false'
       features.operators.openshift.io/token-auth-gcp: 'false'
-      olm.skipRange: '>=4.9.0 <5.0.0'
+      olm.skipRange: '>=4.9.0 <4.23.0-202612051737'
       operatorframework.io/cluster-monitoring: 'true'
       operatorframework.io/suggested-namespace: openshift-nfd
       operators.openshift.io/infrastructure-features: '["disconnected"]'
@@ -138,11 +138,11 @@ properties:
       name: Red Hat
       url: https://github.com/openshift/cluster-nfd-operator
 relatedImages:
-- image: registry.redhat.io/openshift4/ose-cluster-nfd-operator-bundle@sha256:a4422a39d8fabda0dda57ee08dd2812355b658ae8ea7f18d65efc16d289e023a
+- image: registry.redhat.io/openshift4/ose-cluster-nfd-operator-bundle@sha256:263745458ed43e079abbe23af6c865e1533f8c278dc90817448648b5e15b4556
   name: ''
-- image: registry.redhat.io/openshift4/ose-cluster-nfd-rhel9-operator@sha256:f47533102512b9f0060932f501015bde928f448822496c65a808056963ad9a01
+- image: registry.redhat.io/openshift4/ose-cluster-nfd-rhel9-operator@sha256:392fc14893b7cc533c15bb5408b6c96f6a836f3e20f1250b5a32388e238d05c1
   name: ose-cluster-nfd-rhel9-operator
-- image: registry.redhat.io/openshift4/ose-node-feature-discovery-rhel9@sha256:a220c8a17872ba9479a0700e7024b503ae61178aa36d325ef7c9f63836e09290
+- image: registry.redhat.io/openshift4/ose-node-feature-discovery-rhel9@sha256:72ad18f83a109ef392175b67a1d1f4a5fe28f2b027a6fa804ea17700c8daca16
   name: ose-node-feature-discovery-rhel9
 schema: olm.bundle
 ---
@@ -154,14 +154,14 @@ name: clusterresourceoverride
 schema: olm.package
 ---
 entries:
-- name: clusterresourceoverride-operator.v5.0.0
-  skipRange: '>=4.3.0 <5.0.0'
+- name: clusterresourceoverride-operator.v4.23.0-202612051737
+  skipRange: '>=4.3.0 <4.23.0-202612051737'
 name: stable
 package: clusterresourceoverride
 schema: olm.channel
 ---
-image: registry.redhat.io/openshift4/ose-clusterresourceoverride-operator-bundle@sha256:461d6754f98c4255d5e041b92dfaae7a769588d589e51ddef5ad7e7e6d4d9c48
-name: clusterresourceoverride-operator.v5.0.0
+image: registry.redhat.io/openshift4/ose-clusterresourceoverride-operator-bundle@sha256:8f8e3bda148d9eedfd6f260fd69132a617d26eb8d2a2bae4bbf5d9e32cafada8
+name: clusterresourceoverride-operator.v4.23.0-202612051737
 package: clusterresourceoverride
 properties:
 - type: olm.gvk
@@ -177,7 +177,7 @@ properties:
 - type: olm.package
   value:
     packageName: clusterresourceoverride
-    version: 5.0.0
+    version: 4.23.0-202612051737
 - type: olm.csv.metadata
   value:
     annotations:
@@ -185,7 +185,7 @@ properties:
       capabilities: Seamless Upgrades
       categories: OpenShift Optional
       certifiedLevel: Primed
-      containerImage: registry.redhat.io/openshift4/ose-clusterresourceoverride-rhel9-operator@sha256:a848baf034c7ca8109d838b5fa652a46ad44ba663621a43986a9c8d49d57bc68
+      containerImage: registry.redhat.io/openshift4/ose-clusterresourceoverride-rhel9-operator@sha256:216872472aa457aab060694f81d8f1e9ba852b8dfb074913c7ce016825bdb394
       createdAt: 2019/11/15
       description: An operator to manage the OpenShift ClusterResourceOverride Mutating Admission Webhook Server
       features.operators.openshift.io/disconnected: 'true'
@@ -196,7 +196,7 @@ properties:
       features.operators.openshift.io/token-auth-azure: 'false'
       features.operators.openshift.io/token-auth-gcp: 'false'
       healthIndex: B
-      olm.skipRange: '>=4.3.0 <5.0.0'
+      olm.skipRange: '>=4.3.0 <4.23.0-202612051737'
       operatorframework.io/suggested-namespace: openshift-cluster-resource-override
       operators.openshift.io/valid-subscription: '["OpenShift Kubernetes Engine", "OpenShift Container Platform", "OpenShift Platform Plus"]'
       repository: https://github.com/openshift/cluster-resource-override-admission-operator
@@ -240,11 +240,11 @@ properties:
     provider:
       name: Red Hat
 relatedImages:
-- image: registry.redhat.io/openshift4/ose-clusterresourceoverride-operator-bundle@sha256:461d6754f98c4255d5e041b92dfaae7a769588d589e51ddef5ad7e7e6d4d9c48
+- image: registry.redhat.io/openshift4/ose-clusterresourceoverride-operator-bundle@sha256:8f8e3bda148d9eedfd6f260fd69132a617d26eb8d2a2bae4bbf5d9e32cafada8
   name: ''
-- image: registry.redhat.io/openshift4/ose-clusterresourceoverride-rhel9-operator@sha256:a848baf034c7ca8109d838b5fa652a46ad44ba663621a43986a9c8d49d57bc68
+- image: registry.redhat.io/openshift4/ose-clusterresourceoverride-rhel9-operator@sha256:216872472aa457aab060694f81d8f1e9ba852b8dfb074913c7ce016825bdb394
   name: ose-clusterresourceoverride-rhel9-operator
-- image: registry.redhat.io/openshift4/ose-clusterresourceoverride-rhel9@sha256:f5a8e946b688c7c8e4543b0281b41c935dba406bdf85ccc7c0fc6debd418ca1e
+- image: registry.redhat.io/openshift4/ose-clusterresourceoverride-rhel9@sha256:9e860ccf498c1ce19c3bcf7edf00b78d0f827e70bd54dd13debff46012b69db1
   name: ose-clusterresourceoverride-rhel9
 schema: olm.bundle
 ---
@@ -256,14 +256,14 @@ name: ingress-node-firewall
 schema: olm.package
 ---
 entries:
-- name: ingress-node-firewall.v5.0.0
+- name: ingress-node-firewall.v4.23.0-202612041739
   skipRange: '>=4.11.0 <5.0.0'
 name: stable
 package: ingress-node-firewall
 schema: olm.channel
 ---
-image: registry.redhat.io/openshift4/ingress-node-firewall-operator-bundle@sha256:51090fff3dfc15041b04c0f5be73bfa990cdc8a4b1c16e809deb861ecdca50bc
-name: ingress-node-firewall.v5.0.0
+image: registry.redhat.io/openshift4/ingress-node-firewall-operator-bundle@sha256:fb2cb276321f98f88aca196d206f4f24ef8501034b3facd2d5f5f0b17c02daf5
+name: ingress-node-firewall.v4.23.0-202612041739
 package: ingress-node-firewall
 properties:
 - type: olm.gvk
@@ -284,7 +284,7 @@ properties:
 - type: olm.package
   value:
     packageName: ingress-node-firewall
-    version: 5.0.0
+    version: 4.23.0-202612041739
 - type: olm.csv.metadata
   value:
     annotations:
@@ -292,7 +292,7 @@ properties:
       capabilities: Basic Install
       categories: Networking
       certified: 'false'
-      containerImage: registry.redhat.io/openshift4/ingress-node-firewall-rhel9-operator@sha256:38d55df22b0b96f52407e08931f450ec3c8bb653fbb473e77ac33671d98884e1
+      containerImage: registry.redhat.io/openshift4/ingress-node-firewall-rhel9-operator@sha256:87af8d023c74d775235a4cc33a49c4f53dc201bea383cb3befead9c37487f02c
       createdAt: '2026-07-16T09:39:18Z'
       features.operators.openshift.io/disconnected: 'true'
       features.operators.openshift.io/fips-compliant: 'true'
@@ -348,11 +348,11 @@ properties:
     provider:
       name: Red Hat, Inc
 relatedImages:
-- image: registry.redhat.io/openshift4/ingress-node-firewall-operator-bundle@sha256:51090fff3dfc15041b04c0f5be73bfa990cdc8a4b1c16e809deb861ecdca50bc
+- image: registry.redhat.io/openshift4/ingress-node-firewall-operator-bundle@sha256:fb2cb276321f98f88aca196d206f4f24ef8501034b3facd2d5f5f0b17c02daf5
   name: ''
-- image: registry.redhat.io/openshift4/ingress-node-firewall-rhel9-operator@sha256:38d55df22b0b96f52407e08931f450ec3c8bb653fbb473e77ac33671d98884e1
+- image: registry.redhat.io/openshift4/ingress-node-firewall-rhel9-operator@sha256:87af8d023c74d775235a4cc33a49c4f53dc201bea383cb3befead9c37487f02c
   name: ingress-node-firewall-rhel9-operator
-- image: registry.redhat.io/openshift4/ingress-node-firewall-rhel9@sha256:6c1548d5d78a679750beae3d9404ce9793a0249d777835002d6411d744e400c0
+- image: registry.redhat.io/openshift4/ingress-node-firewall-rhel9@sha256:23701e5e5ee40c70e8733aced3c369207a2ee44511b8103f56345fa4b6a2b751
   name: ingress-node-firewall-rhel9
 schema: olm.bundle
 ---
@@ -364,14 +364,14 @@ name: local-storage-operator
 schema: olm.package
 ---
 entries:
-- name: local-storage-operator.v5.0.0
-  skipRange: '>=4.3.0 <5.0.0'
+- name: local-storage-operator.v4.23.0-202612051737
+  skipRange: '>=4.3.0 <4.23.0-202612051737'
 name: stable
 package: local-storage-operator
 schema: olm.channel
 ---
-image: registry.redhat.io/openshift4/ose-local-storage-operator-bundle@sha256:6a40c9ac5e2e91400682bdc2a080aa2f4bbc3dc18306468606a267ebec2b5be2
-name: local-storage-operator.v5.0.0
+image: registry.redhat.io/openshift4/ose-local-storage-operator-bundle@sha256:20f98177ec2957177f574ba708b63d3ed5924937c2fe3ac78a929ad4e25c50d6
+name: local-storage-operator.v4.23.0-202612051737
 package: local-storage-operator
 properties:
 - type: olm.gvk
@@ -404,14 +404,14 @@ properties:
 - type: olm.package
   value:
     packageName: local-storage-operator
-    version: 5.0.0
+    version: 4.23.0-202612051737
 - type: olm.csv.metadata
   value:
     annotations:
       alm-examples: "[\n  {\n    \"apiVersion\": \"local.storage.openshift.io/v1\",\n    \"kind\": \"LocalVolume\",\n    \"metadata\": {\n      \"name\": \"example\"\n    },\n    \"spec\": {\n      \"nodeSelector\": {\n        \"nodeSelectorTerms\": [\n          {\n            \"matchExpressions\": [\n              {\n                \"key\": \"kubernetes.io/hostname\",\n                \"operator\": \"In\",\n                \"values\": [\n                  \"worker-0\",\n                  \"worker-1\"\n                ]\n              }\n            ]\n          }\n        ]\n      },\n      \"storageClassDevices\": [\n        {\n          \"devicePaths\": [\n            \"/dev/disk/by-id/ata-crucial\"\n          ],\n          \"fsType\": \"ext4\",\n          \"storageClassName\": \"foobar\",\n          \"volumeMode\": \"Filesystem\"\n        }\n      ]\n    }\n  },\n  {\n    \"apiVersion\": \"local.storage.openshift.io/v1alpha1\",\n    \"kind\": \"LocalVolumeSet\",\n    \"metadata\": {\n      \"name\": \"example-localvolumeset\"\n    },\n    \"spec\": {\n      \"deviceInclusionSpec\": {\n        \"deviceMechanicalProperties\": [\n          \"Rotational\",\n          \"NonRotational\"\n        ],\n        \"deviceTypes\": [\n          \"disk\"\n        ],\n        \"maxSize\": \"100G\",\n        \"minSize\": \"10G\"\n      },\n      \"maxDeviceCount\": 10,\n      \"nodeSelector\": {\n        \"nodeSelectorTerms\": [\n          {\n            \"matchExpressions\": [\n              {\n                \"key\": \"kubernetes.io/hostname\",\n                \"operator\": \"In\",\n                \"values\": [\n                  \"worker-0\",\n                  \"worker-1\"\n                ]\n              }\n            ]\n          }\n        ]\n      },\n      \"storageClassName\": \"example-storageclass\",\n      \"volumeMode\": \"Block\"\n    }\n  },\n  {\n    \"apiVersion\": \"local.storage.openshift.io/v1alpha1\",\n    \"kind\": \"LocalVolumeDiscovery\",\n    \"metadata\": {\n      \"name\": \"auto-discover-devices\"\n    },\n    \"spec\": {\n      \"nodeSelector\": {\n        \"nodeSelectorTerms\": [\n          {\n            \"matchExpressions\": [\n              {\n                \"key\": \"kubernetes.io/hostname\",\n                \"operator\": \"In\",\n                \"values\": [\n                  \"worker-0\",\n                  \"worker-1\"\n                ]\n              }\n            ]\n          }\n        ]\n      }\n    }\n  },\n  {\n    \"apiVersion\": \"local.storage.openshift.io/v1\",\n    \"kind\": \"LocalVolumeDeviceLink\",\n    \"metadata\": {\n      \"name\": \"local-pv-abcd\"\n    },\n    \"spec\": {\n      \"persistentVolumeName\": \"local-pv-abcd\",\n      \"policy\": \"CurrentLinkTarget\"\n    }\n  }\n]"
       capabilities: Full Lifecycle
       categories: Storage
-      containerImage: registry.redhat.io/openshift4/ose-local-storage-rhel9-operator@sha256:b9d72387dd54fbd7132a9b3ff052f3e980171f8130748b7581ee759b5466e7df
+      containerImage: registry.redhat.io/openshift4/ose-local-storage-rhel9-operator@sha256:905bbc204b4c93855f4af095f9892b0de7b3d9863bb66532b96368739dd3d68f
       createdAt: '2019-08-14T00:00:00Z'
       description: Configure and use local storage volumes.
       features.operators.openshift.io/csi: 'false'
@@ -423,11 +423,11 @@ properties:
       features.operators.openshift.io/token-auth-azure: 'false'
       features.operators.openshift.io/token-auth-gcp: 'false'
       olm.properties: '[{"type":"olm.maxOpenShiftVersion","value":"5.1"}]'
-      olm.skipRange: '>=4.3.0 <5.0.0'
+      olm.skipRange: '>=4.3.0 <4.23.0-202612051737'
       operatorframework.io/cluster-monitoring: 'true'
       operatorframework.io/suggested-namespace: openshift-local-storage
       operators.openshift.io/infrastructure-features: '["disconnected"]'
-      operators.openshift.io/must-gather-image: registry.redhat.io/openshift4/ose-local-storage-mustgather-rhel9@sha256:a85084983d91a7ffbdfa174f204a5f7def12e1d69175a41d9c535543bf846360
+      operators.openshift.io/must-gather-image: registry.redhat.io/openshift4/ose-local-storage-mustgather-rhel9@sha256:58ce66916b9bbaa9669324a89338f402935d190badb844117e78d2ce1297f96e
       operators.openshift.io/valid-subscription: '["OpenShift Kubernetes Engine", "OpenShift Container Platform", "OpenShift Platform Plus"]'
       operators.operatorframework.io/internal-objects: '["localvolumediscoveryresults.local.storage.openshift.io"]'
       repository: https://github.com/openshift/local-storage-operator
@@ -615,15 +615,15 @@ properties:
     provider:
       name: Red Hat
 relatedImages:
-- image: registry.redhat.io/openshift4/ose-kube-rbac-proxy-rhel9@sha256:9df4b9d5a7f058f5b07af6961a0d2f01d46f09611b84aaf673fbdd71e8b9d2e7
+- image: registry.redhat.io/openshift4/ose-kube-rbac-proxy-rhel9@sha256:81e9397482854c839c35e4f7ece79301b8aaebd6573d7a4eb0fd7e05458248ee
   name: ose-kube-rbac-proxy-rhel9
-- image: registry.redhat.io/openshift4/ose-local-storage-diskmaker-rhel9@sha256:5bb622d804950f93593a1d9a1f1db3e4fe4c1da54bff1ddfd639f9a6684e5838
+- image: registry.redhat.io/openshift4/ose-local-storage-diskmaker-rhel9@sha256:c24a050f23506ff420591bc157263aec9e81d88e82b78cd682379b8c780c1794
   name: ose-local-storage-diskmaker-rhel9
-- image: registry.redhat.io/openshift4/ose-local-storage-mustgather-rhel9@sha256:a85084983d91a7ffbdfa174f204a5f7def12e1d69175a41d9c535543bf846360
+- image: registry.redhat.io/openshift4/ose-local-storage-mustgather-rhel9@sha256:58ce66916b9bbaa9669324a89338f402935d190badb844117e78d2ce1297f96e
   name: ose-local-storage-mustgather-rhel9
-- image: registry.redhat.io/openshift4/ose-local-storage-operator-bundle@sha256:6a40c9ac5e2e91400682bdc2a080aa2f4bbc3dc18306468606a267ebec2b5be2
+- image: registry.redhat.io/openshift4/ose-local-storage-operator-bundle@sha256:20f98177ec2957177f574ba708b63d3ed5924937c2fe3ac78a929ad4e25c50d6
   name: ''
-- image: registry.redhat.io/openshift4/ose-local-storage-rhel9-operator@sha256:b9d72387dd54fbd7132a9b3ff052f3e980171f8130748b7581ee759b5466e7df
+- image: registry.redhat.io/openshift4/ose-local-storage-rhel9-operator@sha256:905bbc204b4c93855f4af095f9892b0de7b3d9863bb66532b96368739dd3d68f
   name: ose-local-storage-rhel9-operator
 schema: olm.bundle
 ---
@@ -635,14 +635,14 @@ name: kubernetes-nmstate-operator
 schema: olm.package
 ---
 entries:
-- name: kubernetes-nmstate-operator.v5.0.0
-  skipRange: '>=4.3.0 <5.0.0'
+- name: kubernetes-nmstate-operator.4.23.0-202612041739
+  skipRange: '>=4.3.0 <4.23.0-202612041739'
 name: stable
 package: kubernetes-nmstate-operator
 schema: olm.channel
 ---
-image: registry.redhat.io/openshift4/kubernetes-nmstate-operator-bundle@sha256:04cae13bc36a0bbdd1caf198102ef25be6439cbde1eca84334294903a3618132
-name: kubernetes-nmstate-operator.v5.0.0
+image: registry.redhat.io/openshift4/kubernetes-nmstate-operator-bundle@sha256:9bcecc18012de30b5e0bf6d93b5cc7f031f9465a925cd382fc90953ba5c5653e
+name: kubernetes-nmstate-operator.4.23.0-202612041739
 package: kubernetes-nmstate-operator
 properties:
 - type: olm.gvk
@@ -658,7 +658,7 @@ properties:
 - type: olm.package
   value:
     packageName: kubernetes-nmstate-operator
-    version: 5.0.0
+    version: 4.23.0-202612041739
 - type: olm.csv.metadata
   value:
     annotations:
@@ -666,7 +666,7 @@ properties:
       capabilities: Basic Install
       categories: OpenShift Optional
       certified: 'false'
-      containerImage: registry.redhat.io/openshift4/kubernetes-nmstate-rhel9-operator@sha256:1b8e154653245a4fbb655b7c7592804d233c198be1d26976fd64439e74d3f4a6
+      containerImage: registry.redhat.io/openshift4/kubernetes-nmstate-rhel9-operator@sha256:894abc32fd118bc0c12d8ebfcd805ad49ada52a8fe73c2f96493bdef90225a04
       createdAt: '2026-07-22T05:32:25Z'
       description: "Kubernetes NMState is a declaritive means of configuring NetworkManager.\n"
       features.operators.openshift.io/cnf: 'false'
@@ -679,7 +679,7 @@ properties:
       features.operators.openshift.io/token-auth-aws: 'false'
       features.operators.openshift.io/token-auth-azure: 'false'
       features.operators.openshift.io/token-auth-gcp: 'false'
-      olm.skipRange: '>=4.3.0 <5.0.0'
+      olm.skipRange: '>=4.3.0 <4.23.0-202612041739'
       operatorframework.io/suggested-namespace: openshift-nmstate
       operators.openshift.io/infrastructure-features: '["disconnected"]'
       operators.openshift.io/valid-subscription: '["OpenShift Kubernetes Engine", "OpenShift Container Platform", "OpenShift Platform Plus"]'
@@ -725,13 +725,13 @@ properties:
     provider:
       name: Red Hat, Inc.
 relatedImages:
-- image: registry.redhat.io/openshift4/kubernetes-nmstate-operator-bundle@sha256:04cae13bc36a0bbdd1caf198102ef25be6439cbde1eca84334294903a3618132
+- image: registry.redhat.io/openshift4/kubernetes-nmstate-operator-bundle@sha256:9bcecc18012de30b5e0bf6d93b5cc7f031f9465a925cd382fc90953ba5c5653e
   name: ''
-- image: registry.redhat.io/openshift4/kubernetes-nmstate-rhel9-operator@sha256:1b8e154653245a4fbb655b7c7592804d233c198be1d26976fd64439e74d3f4a6
+- image: registry.redhat.io/openshift4/kubernetes-nmstate-rhel9-operator@sha256:894abc32fd118bc0c12d8ebfcd805ad49ada52a8fe73c2f96493bdef90225a04
   name: kubernetes-nmstate-rhel9-operator
-- image: registry.redhat.io/openshift4/nmstate-console-plugin-rhel9@sha256:9c63bcfe6dc98217d63eecc5b66b5fadc9a3d1919e2f8111da731db41333b8b3
+- image: registry.redhat.io/openshift4/nmstate-console-plugin-rhel9@sha256:a2a1b9b41aa043be54602fbfea8fb16fb6a154b8500dacc7a3eb02691c248b1a
   name: nmstate-console-plugin-rhel9
-- image: registry.redhat.io/openshift4/ose-kubernetes-nmstate-handler-rhel9@sha256:83e14c5abf8fc37f3cadbb6a0f70af26ddcb2cb169d650eedb391bae743b1dd0
+- image: registry.redhat.io/openshift4/ose-kubernetes-nmstate-handler-rhel9@sha256:2f70de71c5b3d9c8ef3f0b071923d153fbdcb2d6f674bc62da3e53a3ddf59353
   name: ose-kubernetes-nmstate-handler-rhel9
 schema: olm.bundle
 ---
@@ -743,14 +743,14 @@ name: aws-efs-csi-driver-operator
 schema: olm.package
 ---
 entries:
-- name: aws-efs-csi-driver-operator.v5.0.0
-  skipRange: '>=4.9.0-0 <5.0.0'
+- name: aws-efs-csi-driver-operator.v4.23.0-202612041739
+  skipRange: '>=4.9.0-0 <4.23.0-202612041739'
 name: stable
 package: aws-efs-csi-driver-operator
 schema: olm.channel
 ---
-image: registry.redhat.io/openshift4/ose-aws-efs-csi-driver-operator-bundle@sha256:f7d7d25ba0400da64c442f5131c295b4c5ab6e876cab8ec032cbd182a463ad94
-name: aws-efs-csi-driver-operator.v5.0.0
+image: registry.redhat.io/openshift4/ose-aws-efs-csi-driver-operator-bundle@sha256:43adc0b55d896eaf3f90dc0d8a467ba81b339bec5b6af12758b2112957d843d5
+name: aws-efs-csi-driver-operator.v4.23.0-202612041739
 package: aws-efs-csi-driver-operator
 properties:
 - type: olm.maxOpenShiftVersion
@@ -758,13 +758,13 @@ properties:
 - type: olm.package
   value:
     packageName: aws-efs-csi-driver-operator
-    version: 5.0.0
+    version: 4.23.0-202612041739
 - type: olm.csv.metadata
   value:
     annotations:
       capabilities: Full Lifecycle
       categories: Storage
-      containerImage: registry.redhat.io/openshift4/ose-aws-efs-csi-driver-rhel9-operator@sha256:5c041b125b1fac5422d312c0f5f50e501050c17ff446a1e2adc0876f95bd580d
+      containerImage: registry.redhat.io/openshift4/ose-aws-efs-csi-driver-rhel9-operator@sha256:2603184a5c92bb352fe9c3574a75ad871f2c72cb21778bb49fd752a9f23e1f41
       createdAt: '2021-07-14T00:00:00Z'
       description: Install and configure AWS EFS CSI driver.
       features.operators.openshift.io/csi: 'true'
@@ -776,7 +776,7 @@ properties:
       features.operators.openshift.io/token-auth-azure: 'false'
       features.operators.openshift.io/token-auth-gcp: 'false'
       olm.properties: '[{"type":"olm.maxOpenShiftVersion","value":"5.1"}]'
-      olm.skipRange: '>=4.9.0-0 <5.0.0'
+      olm.skipRange: '>=4.9.0-0 <4.23.0-202612041739'
       operatorframework.io/suggested-namespace: openshift-cluster-csi-drivers
       operators.openshift.io/infrastructure-features: '["csi"]'
       operators.openshift.io/valid-subscription: '["OpenShift Kubernetes Engine", "OpenShift Container Platform", "OpenShift Platform Plus"]'
@@ -815,21 +815,21 @@ properties:
     provider:
       name: Red Hat
 relatedImages:
-- image: registry.redhat.io/openshift4/ose-aws-efs-csi-driver-container-rhel9@sha256:1b3309447eea8ef7f000042439b74f587d6d0b7d908560a91a58c249a11594ca
+- image: registry.redhat.io/openshift4/ose-aws-efs-csi-driver-container-rhel9@sha256:ff6a07509e62f705ebe1ff35acec635b3cc9c50675eb79e8225134e4d44ac081
   name: ose-aws-efs-csi-driver-container-rhel9
-- image: registry.redhat.io/openshift4/ose-aws-efs-csi-driver-operator-bundle@sha256:f7d7d25ba0400da64c442f5131c295b4c5ab6e876cab8ec032cbd182a463ad94
+- image: registry.redhat.io/openshift4/ose-aws-efs-csi-driver-operator-bundle@sha256:43adc0b55d896eaf3f90dc0d8a467ba81b339bec5b6af12758b2112957d843d5
   name: ''
-- image: registry.redhat.io/openshift4/ose-aws-efs-csi-driver-rhel9-operator@sha256:5c041b125b1fac5422d312c0f5f50e501050c17ff446a1e2adc0876f95bd580d
+- image: registry.redhat.io/openshift4/ose-aws-efs-csi-driver-rhel9-operator@sha256:2603184a5c92bb352fe9c3574a75ad871f2c72cb21778bb49fd752a9f23e1f41
   name: ose-aws-efs-csi-driver-rhel9-operator
-- image: registry.redhat.io/openshift4/ose-csi-external-provisioner-rhel9@sha256:b27684d19bab34bf5da9e63daa2467d930fb2ca685def422ff90a28409956bf8
+- image: registry.redhat.io/openshift4/ose-csi-external-provisioner-rhel9@sha256:072d66777f440c54cfd5a56e705cea970377df0544c8623ac3868a2cbbe5b024
   name: ose-csi-external-provisioner-rhel9
-- image: registry.redhat.io/openshift4/ose-csi-livenessprobe-rhel9@sha256:62c8bea972a4455faddb0ade334acf03b7be4c8d8fcf38276f0966a372966fb2
+- image: registry.redhat.io/openshift4/ose-csi-livenessprobe-rhel9@sha256:2e4eb48c854e8bd9d1209cff12b5880d0265befb8aace698c48fb3bcab20aa10
   name: ose-csi-livenessprobe-rhel9
-- image: registry.redhat.io/openshift4/ose-csi-node-driver-registrar-rhel9@sha256:ca461dff051982a52efe86ba14d9df823471796fd192e9a499e7f69a2dc36677
+- image: registry.redhat.io/openshift4/ose-csi-node-driver-registrar-rhel9@sha256:b75a1cfa2efcb6b773bd09fcd81a1bfa715f1d7f172805c4149c358414644fca
   name: ose-csi-node-driver-registrar-rhel9
-- image: registry.redhat.io/openshift4/ose-kube-rbac-proxy-rhel9@sha256:9df4b9d5a7f058f5b07af6961a0d2f01d46f09611b84aaf673fbdd71e8b9d2e7
+- image: registry.redhat.io/openshift4/ose-kube-rbac-proxy-rhel9@sha256:81e9397482854c839c35e4f7ece79301b8aaebd6573d7a4eb0fd7e05458248ee
   name: ose-kube-rbac-proxy-rhel9
-- image: registry.redhat.io/openshift4/ose-tools-rhel9@sha256:02347dc1e4d6b83a3ce88ae3b1af25964906455ea889b43c69a6a3f3af81bfb4
+- image: registry.redhat.io/openshift4/ose-tools-rhel9@sha256:9458d898ae41c23abf9bdc935275fc5375a0c88f0a122a98e0ae83a6323a77d7
   name: ose-tools-rhel9
 schema: olm.bundle
 ---
@@ -841,14 +841,14 @@ name: gcp-filestore-csi-driver-operator
 schema: olm.package
 ---
 entries:
-- name: gcp-filestore-csi-driver-operator.v5.0.0
+- name: gcp-filestore-csi-driver-operator.v4.23.0-202612041739
   skipRange: '>=4.11.0-0 <5.0.0'
 name: stable
 package: gcp-filestore-csi-driver-operator
 schema: olm.channel
 ---
-image: registry.redhat.io/openshift4/ose-gcp-filestore-csi-driver-operator-bundle@sha256:3d80b8b1ff48060111b8045326328ff1cb4ef6cc40f83eb7a480c355a464643e
-name: gcp-filestore-csi-driver-operator.v5.0.0
+image: registry.redhat.io/openshift4/ose-gcp-filestore-csi-driver-operator-bundle@sha256:c8052405a073e7f2f5c598b32b22610e12744c97511948d598ffdc770138d415
+name: gcp-filestore-csi-driver-operator.v4.23.0-202612041739
 package: gcp-filestore-csi-driver-operator
 properties:
 - type: olm.maxOpenShiftVersion
@@ -856,13 +856,13 @@ properties:
 - type: olm.package
   value:
     packageName: gcp-filestore-csi-driver-operator
-    version: 5.0.0
+    version: 4.23.0-202612041739
 - type: olm.csv.metadata
   value:
     annotations:
       capabilities: Full Lifecycle
       categories: Storage
-      containerImage: registry.redhat.io/openshift4/ose-gcp-filestore-csi-driver-rhel9-operator@sha256:68b94a9e07ed1f228a4d671fb0f63e0e5091e1eeba57aa4fc7ba85631dbce8ff
+      containerImage: registry.redhat.io/openshift4/ose-gcp-filestore-csi-driver-rhel9-operator@sha256:6cae44936224babc2c72bceacce7126323e6cc323b312e837bed949d3fec316d
       createdAt: '2021-07-14T00:00:00Z'
       description: Install and configure GCP Filestore CSI driver.
       features.operators.openshift.io/csi: 'true'
@@ -913,23 +913,23 @@ properties:
     provider:
       name: Red Hat
 relatedImages:
-- image: registry.redhat.io/openshift4/ose-csi-external-provisioner-rhel9@sha256:b27684d19bab34bf5da9e63daa2467d930fb2ca685def422ff90a28409956bf8
+- image: registry.redhat.io/openshift4/ose-csi-external-provisioner-rhel9@sha256:072d66777f440c54cfd5a56e705cea970377df0544c8623ac3868a2cbbe5b024
   name: ose-csi-external-provisioner-rhel9
-- image: registry.redhat.io/openshift4/ose-csi-external-resizer-rhel9@sha256:30985c81e99b9c7f137e299a9600361b0cd5939f0d153429c0d1ccd72bcc08fe
+- image: registry.redhat.io/openshift4/ose-csi-external-resizer-rhel9@sha256:6005026ae8e75c085563c64847c021b45acfb1b5f1a20ad8d585665b9456d845
   name: ose-csi-external-resizer-rhel9
-- image: registry.redhat.io/openshift4/ose-csi-external-snapshotter-rhel9@sha256:bd0df4b41dbe977c28f93b50f0bf30918a2a7860ef4131a81169726a842b29e2
+- image: registry.redhat.io/openshift4/ose-csi-external-snapshotter-rhel9@sha256:f140d34927ab67c667225a0f4449cc60804b1b113388c038d8b38d3d6d4a0da8
   name: ose-csi-external-snapshotter-rhel9
-- image: registry.redhat.io/openshift4/ose-csi-livenessprobe-rhel9@sha256:62c8bea972a4455faddb0ade334acf03b7be4c8d8fcf38276f0966a372966fb2
+- image: registry.redhat.io/openshift4/ose-csi-livenessprobe-rhel9@sha256:2e4eb48c854e8bd9d1209cff12b5880d0265befb8aace698c48fb3bcab20aa10
   name: ose-csi-livenessprobe-rhel9
-- image: registry.redhat.io/openshift4/ose-csi-node-driver-registrar-rhel9@sha256:ca461dff051982a52efe86ba14d9df823471796fd192e9a499e7f69a2dc36677
+- image: registry.redhat.io/openshift4/ose-csi-node-driver-registrar-rhel9@sha256:b75a1cfa2efcb6b773bd09fcd81a1bfa715f1d7f172805c4149c358414644fca
   name: ose-csi-node-driver-registrar-rhel9
-- image: registry.redhat.io/openshift4/ose-gcp-filestore-csi-driver-operator-bundle@sha256:3d80b8b1ff48060111b8045326328ff1cb4ef6cc40f83eb7a480c355a464643e
+- image: registry.redhat.io/openshift4/ose-gcp-filestore-csi-driver-operator-bundle@sha256:c8052405a073e7f2f5c598b32b22610e12744c97511948d598ffdc770138d415
   name: ''
-- image: registry.redhat.io/openshift4/ose-gcp-filestore-csi-driver-rhel9-operator@sha256:68b94a9e07ed1f228a4d671fb0f63e0e5091e1eeba57aa4fc7ba85631dbce8ff
+- image: registry.redhat.io/openshift4/ose-gcp-filestore-csi-driver-rhel9-operator@sha256:6cae44936224babc2c72bceacce7126323e6cc323b312e837bed949d3fec316d
   name: ose-gcp-filestore-csi-driver-rhel9-operator
-- image: registry.redhat.io/openshift4/ose-gcp-filestore-csi-driver-rhel9@sha256:0c506fac5f3608390a47ebe1528335e2d71249b8c8723e4fcbdaa2b8bd73efa7
+- image: registry.redhat.io/openshift4/ose-gcp-filestore-csi-driver-rhel9@sha256:04735c4a69546408fe4604baeca489cfa2c6fbcc9dc810a8e5b2bf787e567b5d
   name: ose-gcp-filestore-csi-driver-rhel9
-- image: registry.redhat.io/openshift4/ose-kube-rbac-proxy-rhel9@sha256:9df4b9d5a7f058f5b07af6961a0d2f01d46f09611b84aaf673fbdd71e8b9d2e7
+- image: registry.redhat.io/openshift4/ose-kube-rbac-proxy-rhel9@sha256:81e9397482854c839c35e4f7ece79301b8aaebd6573d7a4eb0fd7e05458248ee
   name: ose-kube-rbac-proxy-rhel9
 schema: olm.bundle
 ---
@@ -941,14 +941,14 @@ name: metallb-operator
 schema: olm.package
 ---
 entries:
-- name: metallb-operator.v5.0.0
+- name: metallb-operator.v4.23.0-202612041739
   skipRange: '>=4.8.0 <5.0.0'
 name: stable
 package: metallb-operator
 schema: olm.channel
 ---
-image: registry.redhat.io/openshift4/ose-metallb-operator-bundle@sha256:b4b3fa487b18a56168f00cbca240a3f1e3c76430861c6c52318d65f6667495bc
-name: metallb-operator.v5.0.0
+image: registry.redhat.io/openshift4/ose-metallb-operator-bundle@sha256:08a4af1194db4ef32d0406ed2c1fbe1ebab615b8add99e215148d7b156843f45
+name: metallb-operator.v4.23.0-202612041739
 package: metallb-operator
 properties:
 - type: olm.gvk
@@ -1029,7 +1029,7 @@ properties:
 - type: olm.package
   value:
     packageName: metallb-operator
-    version: 5.0.0
+    version: 4.23.0-202612041739
 - type: olm.csv.metadata
   value:
     annotations:
@@ -1037,7 +1037,7 @@ properties:
       capabilities: Basic Install
       categories: Networking
       certified: 'false'
-      containerImage: registry.redhat.io/openshift4/metallb-rhel9-operator@sha256:c4e68525a0f9087c896d8bdc73b6021319d6c3fbe4ee5a2a51dd585d7a4b0148
+      containerImage: registry.redhat.io/openshift4/metallb-rhel9-operator@sha256:832faedd0d93644d5cca3b4fbb61ab8967e552c7880f401bce4c39f0bc523b2e
       createdAt: '2023-06-06T15:25:00Z'
       description: An operator for deploying MetalLB on a kubernetes cluster.
       features.operators.openshift.io/disconnected: 'true'
@@ -1147,13 +1147,13 @@ properties:
     provider:
       name: Red Hat
 relatedImages:
-- image: registry.redhat.io/openshift4/frr-rhel9@sha256:16a4536d7ab3ea3b2967394b4131ea7274db5f39da379d470a8e63f5bda2eab2
+- image: registry.redhat.io/openshift4/frr-rhel9@sha256:68d89804a2da854eacfd280bca55d46ee83054b4db63ab359feb68e0fd62bfc3
   name: frr-rhel9
-- image: registry.redhat.io/openshift4/metallb-rhel9-operator@sha256:c4e68525a0f9087c896d8bdc73b6021319d6c3fbe4ee5a2a51dd585d7a4b0148
+- image: registry.redhat.io/openshift4/metallb-rhel9-operator@sha256:832faedd0d93644d5cca3b4fbb61ab8967e552c7880f401bce4c39f0bc523b2e
   name: metallb-rhel9-operator
-- image: registry.redhat.io/openshift4/metallb-rhel9@sha256:1383a6c012d9fbc6a23a728dbd31641f006872bdb667e0ac017f3b1255c240c2
+- image: registry.redhat.io/openshift4/metallb-rhel9@sha256:5f3b153d486c55299476141095371df7dae5520609fdcb478d902b0d04bd24b3
   name: metallb-rhel9
-- image: registry.redhat.io/openshift4/ose-metallb-operator-bundle@sha256:b4b3fa487b18a56168f00cbca240a3f1e3c76430861c6c52318d65f6667495bc
+- image: registry.redhat.io/openshift4/ose-metallb-operator-bundle@sha256:08a4af1194db4ef32d0406ed2c1fbe1ebab615b8add99e215148d7b156843f45
   name: ''
 schema: olm.bundle
 ---
@@ -1165,14 +1165,14 @@ name: secrets-store-csi-driver-operator
 schema: olm.package
 ---
 entries:
-- name: secrets-store-csi-driver-operator.v5.0.0
+- name: secrets-store-csi-driver-operator.v4.23.0-202612051737
   skipRange: '>=4.13.0-0 <5.0.0'
 name: stable
 package: secrets-store-csi-driver-operator
 schema: olm.channel
 ---
-image: registry.redhat.io/openshift4/ose-secrets-store-csi-driver-operator-bundle@sha256:32421c16732b931fb465a56de556057f27a073756824f7b5abe6efa8a427fc08
-name: secrets-store-csi-driver-operator.v5.0.0
+image: registry.redhat.io/openshift4/ose-secrets-store-csi-driver-operator-bundle@sha256:41cadd8cf748e8c632ad36d8e00147c86634fda1b3d95e1b6678ea4d9a5ce4c0
+name: secrets-store-csi-driver-operator.v4.23.0-202612051737
 package: secrets-store-csi-driver-operator
 properties:
 - type: olm.gvk
@@ -1200,13 +1200,13 @@ properties:
 - type: olm.package
   value:
     packageName: secrets-store-csi-driver-operator
-    version: 5.0.0
+    version: 4.23.0-202612051737
 - type: olm.csv.metadata
   value:
     annotations:
       capabilities: Full Lifecycle
       categories: Storage
-      containerImage: registry.redhat.io/openshift4/ose-secrets-store-csi-driver-rhel9-operator@sha256:4e04e43fee53c6c61dcfee27744c792d6d34c0d74caea79d98c4ccbc6141e825
+      containerImage: registry.redhat.io/openshift4/ose-secrets-store-csi-driver-rhel9-operator@sha256:733c9dd53e01a535d7f306c24f0b4734855ab271f77dbae671feebbdb7d928c9
       createdAt: '2023-06-12T00:00:00Z'
       description: Install and configure Secrets Store CSI driver.
       features.operators.openshift.io/cnf: 'false'
@@ -1270,15 +1270,15 @@ properties:
     provider:
       name: Red Hat
 relatedImages:
-- image: registry.redhat.io/openshift4/ose-csi-livenessprobe-rhel9@sha256:62c8bea972a4455faddb0ade334acf03b7be4c8d8fcf38276f0966a372966fb2
+- image: registry.redhat.io/openshift4/ose-csi-livenessprobe-rhel9@sha256:2e4eb48c854e8bd9d1209cff12b5880d0265befb8aace698c48fb3bcab20aa10
   name: ose-csi-livenessprobe-rhel9
-- image: registry.redhat.io/openshift4/ose-csi-node-driver-registrar-rhel9@sha256:ca461dff051982a52efe86ba14d9df823471796fd192e9a499e7f69a2dc36677
+- image: registry.redhat.io/openshift4/ose-csi-node-driver-registrar-rhel9@sha256:b75a1cfa2efcb6b773bd09fcd81a1bfa715f1d7f172805c4149c358414644fca
   name: ose-csi-node-driver-registrar-rhel9
-- image: registry.redhat.io/openshift4/ose-secrets-store-csi-driver-operator-bundle@sha256:32421c16732b931fb465a56de556057f27a073756824f7b5abe6efa8a427fc08
+- image: registry.redhat.io/openshift4/ose-secrets-store-csi-driver-operator-bundle@sha256:41cadd8cf748e8c632ad36d8e00147c86634fda1b3d95e1b6678ea4d9a5ce4c0
   name: ''
-- image: registry.redhat.io/openshift4/ose-secrets-store-csi-driver-rhel9-operator@sha256:4e04e43fee53c6c61dcfee27744c792d6d34c0d74caea79d98c4ccbc6141e825
+- image: registry.redhat.io/openshift4/ose-secrets-store-csi-driver-rhel9-operator@sha256:733c9dd53e01a535d7f306c24f0b4734855ab271f77dbae671feebbdb7d928c9
   name: ose-secrets-store-csi-driver-rhel9-operator
-- image: registry.redhat.io/openshift4/ose-secrets-store-csi-driver-rhel9@sha256:021581369f00da7637ddf57d0e9a62a37d9003da016e81a47735e5f9a9c4441e
+- image: registry.redhat.io/openshift4/ose-secrets-store-csi-driver-rhel9@sha256:f95a110c518bccdd8197951e9a2f82eb2c4516263998d7ceaf9b37c56771c852
   name: ose-secrets-store-csi-driver-rhel9
 schema: olm.bundle
 ---
@@ -1290,14 +1290,14 @@ name: smb-csi-driver-operator
 schema: olm.package
 ---
 entries:
-- name: smb-csi-driver-operator.v5.0.0
+- name: smb-csi-driver-operator.v4.23.0-202612051737
   skipRange: '>=4.15.0-0 <5.0.0'
 name: stable
 package: smb-csi-driver-operator
 schema: olm.channel
 ---
-image: registry.redhat.io/openshift4/ose-smb-csi-driver-operator-bundle@sha256:d6f9346012217fe47f3c1f55637cc6da97001baf9389e5b4cef9b427dabc5be9
-name: smb-csi-driver-operator.v5.0.0
+image: registry.redhat.io/openshift4/ose-smb-csi-driver-operator-bundle@sha256:9f0029b0864e7700ee36c717bddf6dda9d49c99cfa21a67fc5b02b4f75479e61
+name: smb-csi-driver-operator.v4.23.0-202612051737
 package: smb-csi-driver-operator
 properties:
 - type: olm.maxOpenShiftVersion
@@ -1305,13 +1305,13 @@ properties:
 - type: olm.package
   value:
     packageName: smb-csi-driver-operator
-    version: 5.0.0
+    version: 4.23.0-202612051737
 - type: olm.csv.metadata
   value:
     annotations:
       capabilities: Full Lifecycle
       categories: Storage
-      containerImage: registry.redhat.io/openshift4/ose-smb-csi-driver-rhel9-operator@sha256:08e01398592749d7b41cddb33fff3524279a41d9b82b256d284b99e2979537b0
+      containerImage: registry.redhat.io/openshift4/ose-smb-csi-driver-rhel9-operator@sha256:5bafe6ba8bd86064d6b7d2c8c2a79b37cd1f4eb98072cee76f52118b973c05b7
       createdAt: '2021-07-14T00:00:00Z'
       description: Install and configure CIFS/SMB CSI driver.
       features.operators.openshift.io/csi: 'true'
@@ -1364,21 +1364,21 @@ properties:
     provider:
       name: Red Hat
 relatedImages:
-- image: registry.redhat.io/openshift4/ose-csi-external-provisioner-rhel9@sha256:b27684d19bab34bf5da9e63daa2467d930fb2ca685def422ff90a28409956bf8
+- image: registry.redhat.io/openshift4/ose-csi-external-provisioner-rhel9@sha256:072d66777f440c54cfd5a56e705cea970377df0544c8623ac3868a2cbbe5b024
   name: ose-csi-external-provisioner-rhel9
-- image: registry.redhat.io/openshift4/ose-csi-external-resizer-rhel9@sha256:30985c81e99b9c7f137e299a9600361b0cd5939f0d153429c0d1ccd72bcc08fe
+- image: registry.redhat.io/openshift4/ose-csi-external-resizer-rhel9@sha256:6005026ae8e75c085563c64847c021b45acfb1b5f1a20ad8d585665b9456d845
   name: ose-csi-external-resizer-rhel9
-- image: registry.redhat.io/openshift4/ose-csi-livenessprobe-rhel9@sha256:62c8bea972a4455faddb0ade334acf03b7be4c8d8fcf38276f0966a372966fb2
+- image: registry.redhat.io/openshift4/ose-csi-livenessprobe-rhel9@sha256:2e4eb48c854e8bd9d1209cff12b5880d0265befb8aace698c48fb3bcab20aa10
   name: ose-csi-livenessprobe-rhel9
-- image: registry.redhat.io/openshift4/ose-csi-node-driver-registrar-rhel9@sha256:ca461dff051982a52efe86ba14d9df823471796fd192e9a499e7f69a2dc36677
+- image: registry.redhat.io/openshift4/ose-csi-node-driver-registrar-rhel9@sha256:b75a1cfa2efcb6b773bd09fcd81a1bfa715f1d7f172805c4149c358414644fca
   name: ose-csi-node-driver-registrar-rhel9
-- image: registry.redhat.io/openshift4/ose-kube-rbac-proxy-rhel9@sha256:9df4b9d5a7f058f5b07af6961a0d2f01d46f09611b84aaf673fbdd71e8b9d2e7
+- image: registry.redhat.io/openshift4/ose-kube-rbac-proxy-rhel9@sha256:81e9397482854c839c35e4f7ece79301b8aaebd6573d7a4eb0fd7e05458248ee
   name: ose-kube-rbac-proxy-rhel9
-- image: registry.redhat.io/openshift4/ose-smb-csi-driver-operator-bundle@sha256:d6f9346012217fe47f3c1f55637cc6da97001baf9389e5b4cef9b427dabc5be9
+- image: registry.redhat.io/openshift4/ose-smb-csi-driver-operator-bundle@sha256:9f0029b0864e7700ee36c717bddf6dda9d49c99cfa21a67fc5b02b4f75479e61
   name: ''
-- image: registry.redhat.io/openshift4/ose-smb-csi-driver-rhel9-operator@sha256:08e01398592749d7b41cddb33fff3524279a41d9b82b256d284b99e2979537b0
+- image: registry.redhat.io/openshift4/ose-smb-csi-driver-rhel9-operator@sha256:5bafe6ba8bd86064d6b7d2c8c2a79b37cd1f4eb98072cee76f52118b973c05b7
   name: ose-smb-csi-driver-rhel9-operator
-- image: registry.redhat.io/openshift4/ose-smb-csi-driver-rhel9@sha256:522122d668e7a300465b0af0bc786d81f4d6466ab0244d35b8de839808a44197
+- image: registry.redhat.io/openshift4/ose-smb-csi-driver-rhel9@sha256:5b273d4e550bd7058ced28e66f44c8c880d6a2547fee72920f9d751aaf5d1395
   name: ose-smb-csi-driver-rhel9
 schema: olm.bundle
 ---
@@ -1390,14 +1390,14 @@ name: support-log-gather-operator
 schema: olm.package
 ---
 entries:
-- name: support-log-gather-operator.v5.0.0
+- name: support-log-gather-operator.v4.23.0-202612041739
   skipRange: '>=4.22.0 <5.0.0'
 name: stable
 package: support-log-gather-operator
 schema: olm.channel
 ---
-image: registry.redhat.io/openshift4/ose-support-log-gather-operator-bundle@sha256:c96babc1c850b173a4d46da2df03bc8cb415e8ce0797f716fff228b77934418e
-name: support-log-gather-operator.v5.0.0
+image: registry.redhat.io/openshift4/ose-support-log-gather-operator-bundle@sha256:0db8b79ec00d95778817db8d1e85ae34ee539be222602d8a569f348549040d3b
+name: support-log-gather-operator.v4.23.0-202612041739
 package: support-log-gather-operator
 properties:
 - type: olm.gvk
@@ -1415,13 +1415,13 @@ properties:
 - type: olm.package
   value:
     packageName: support-log-gather-operator
-    version: 5.0.0
+    version: 4.23.0-202612041739
 - type: olm.csv.metadata
   value:
     annotations:
       capabilities: Full Lifecycle
       categories: Monitoring, Application Runtime
-      containerImage: registry.redhat.io/openshift4/ose-support-log-gather-rhel9-operator@sha256:35e73aa35fe299ec494cd07b7b0e98876f34fa558326b3bf8711b21ac5ed0c1b
+      containerImage: registry.redhat.io/openshift4/ose-support-log-gather-rhel9-operator@sha256:ed5a546d67b41d82d1bef3d4be912129f75bed2fa21a8c2836a87a7fb213968f
       createdAt: '2020-07-31T16:12:36Z'
       description: Operator to enable CEE to collect must-gathers from OSDv4 clusters
       features.operators.openshift.io/cnf: 'false'
@@ -1491,11 +1491,11 @@ properties:
     provider:
       name: Red Hat, Inc
 relatedImages:
-- image: registry.redhat.io/openshift4/ose-must-gather-rhel9@sha256:f590e30e64c8a66404a2b801076bcd257def52292af2e60c4e16017cbb4b558a
+- image: registry.redhat.io/openshift4/ose-must-gather-rhel9@sha256:4f575bf97c0c6607e977af2753f620601345bfe13a0ce13379eaa0530b10d2a0
   name: ose-must-gather-rhel9
-- image: registry.redhat.io/openshift4/ose-support-log-gather-operator-bundle@sha256:c96babc1c850b173a4d46da2df03bc8cb415e8ce0797f716fff228b77934418e
+- image: registry.redhat.io/openshift4/ose-support-log-gather-operator-bundle@sha256:0db8b79ec00d95778817db8d1e85ae34ee539be222602d8a569f348549040d3b
   name: ''
-- image: registry.redhat.io/openshift4/ose-support-log-gather-rhel9-operator@sha256:35e73aa35fe299ec494cd07b7b0e98876f34fa558326b3bf8711b21ac5ed0c1b
+- image: registry.redhat.io/openshift4/ose-support-log-gather-rhel9-operator@sha256:ed5a546d67b41d82d1bef3d4be912129f75bed2fa21a8c2836a87a7fb213968f
   name: ose-support-log-gather-rhel9-operator
 schema: olm.bundle
 ---
@@ -1507,14 +1507,14 @@ name: pf-status-relay-operator
 schema: olm.package
 ---
 entries:
-- name: pf-status-relay-operator.v5.0.0
-  skipRange: '>=4.3.0-0 <5.0.0'
+- name: pf-status-relay-operator.v4.23.0-202612051737
+  skipRange: '>=4.3.0-0 <4.23.0-202612051737'
 name: stable
 package: pf-status-relay-operator
 schema: olm.channel
 ---
-image: registry.redhat.io/openshift4/pf-status-relay-operator-bundle@sha256:6485897b7eb2642234d22792c05d1843d2af206bba4e86c65ef65a845c5dc961
-name: pf-status-relay-operator.v5.0.0
+image: registry.redhat.io/openshift4/pf-status-relay-operator-bundle@sha256:72ccc68575b8f82b6b155a456270b753f550e1947960e19658cb25c8a9cf95a8
+name: pf-status-relay-operator.v4.23.0-202612051737
 package: pf-status-relay-operator
 properties:
 - type: olm.gvk
@@ -1525,7 +1525,7 @@ properties:
 - type: olm.package
   value:
     packageName: pf-status-relay-operator
-    version: 5.0.0
+    version: 4.23.0-202612051737
 - type: olm.csv.metadata
   value:
     annotations:
@@ -1538,7 +1538,7 @@ properties:
       features.operators.openshift.io/token-auth-aws: 'false'
       features.operators.openshift.io/token-auth-azure: 'false'
       features.operators.openshift.io/token-auth-gcp: 'false'
-      olm.skipRange: '>=4.3.0-0 <5.0.0'
+      olm.skipRange: '>=4.3.0-0 <4.23.0-202612051737'
       operators.openshift.io/valid-subscription: '["OpenShift Container Platform", "OpenShift Platform Plus"]'
       operators.operatorframework.io/builder: operator-sdk-v1.40.0
       operators.operatorframework.io/project_layout: go.kubebuilder.io/v4
@@ -1576,11 +1576,11 @@ properties:
     provider:
       name: openshift
 relatedImages:
-- image: registry.redhat.io/openshift4/pf-status-relay-operator-bundle@sha256:6485897b7eb2642234d22792c05d1843d2af206bba4e86c65ef65a845c5dc961
+- image: registry.redhat.io/openshift4/pf-status-relay-operator-bundle@sha256:72ccc68575b8f82b6b155a456270b753f550e1947960e19658cb25c8a9cf95a8
   name: ''
-- image: registry.redhat.io/openshift4/pf-status-relay-rhel9-operator@sha256:c99b02508a1adbf27e5bc4b5b133ae1b78a7633d00c76d3fa9a718c7dc1e593e
+- image: registry.redhat.io/openshift4/pf-status-relay-rhel9-operator@sha256:e328f9947fc77926e9eeacc0df341210f0b2414fd6288bf0bbdf929c694dc8b0
   name: pf-status-relay-rhel9-operator
-- image: registry.redhat.io/openshift4/pf-status-relay-rhel9@sha256:c8f39dc0c06f820ad20cb48f20aafd1eee7ea66791ca35ef59834ec4997908a8
+- image: registry.redhat.io/openshift4/pf-status-relay-rhel9@sha256:b9665213bd16b7c81b94d19f627fe6283d662322e76a9f946cd52fff0feb634b
   name: pf-status-relay-rhel9
 schema: olm.bundle
 ---
@@ -1592,14 +1592,14 @@ name: ptp-operator
 schema: olm.package
 ---
 entries:
-- name: ptp-operator.v5.0.0
-  skipRange: '>=4.3.0-0 <5.0.0'
+- name: ptp-operator.v4.23.0-202612041739
+  skipRange: '>=4.3.0-0 <4.23.0-202612041739'
 name: stable
 package: ptp-operator
 schema: olm.channel
 ---
-image: registry.redhat.io/openshift4/ose-ptp-operator-bundle@sha256:ffedd073a06c5084b1e1561c7e0d1386abde7c8cab04f73ac254311bae32fcd8
-name: ptp-operator.v5.0.0
+image: registry.redhat.io/openshift4/ose-ptp-operator-bundle@sha256:9431e197d7bbb8798303141b5c8a2ae80504e33207e3e0eba93acb18ff53cc51
+name: ptp-operator.v4.23.0-202612041739
 package: ptp-operator
 properties:
 - type: olm.gvk
@@ -1625,7 +1625,7 @@ properties:
 - type: olm.package
   value:
     packageName: ptp-operator
-    version: 5.0.0
+    version: 4.23.0-202612041739
 - type: olm.csv.metadata
   value:
     annotations:
@@ -1633,7 +1633,7 @@ properties:
       capabilities: Basic Install
       categories: Networking
       certified: 'false'
-      containerImage: registry.redhat.io/openshift4/ose-ptp-rhel9-operator@sha256:e097747cd196d34ccf7f6478c02604404ff857af4ff0c957df5eb39c3e97344d
+      containerImage: registry.redhat.io/openshift4/ose-ptp-rhel9-operator@sha256:64c8fc5d1de8d59156721c8a844ddca964df06a1cb362bc6a859f60112139af1
       createdAt: '2026-10-21T03:53:13Z'
       description: This software enables configuration of Precision Time Protocol(PTP) on Kubernetes. It detects hardware capable PTP devices on each node, and configures linuxptp processes such as ptp4l, phc2sys and timemaster.
       features.operators.openshift.io/cnf: 'false'
@@ -1646,10 +1646,10 @@ properties:
       features.operators.openshift.io/token-auth-aws: 'false'
       features.operators.openshift.io/token-auth-azure: 'false'
       features.operators.openshift.io/token-auth-gcp: 'false'
-      olm.skipRange: '>=4.3.0-0 <5.0.0'
+      olm.skipRange: '>=4.3.0-0 <4.23.0-202612041739'
       operatorframework.io/suggested-namespace: openshift-ptp
       operators.openshift.io/infrastructure-features: '["disconnected"]'
-      operators.openshift.io/must-gather-image: registry.redhat.io/openshift4/ptp-must-gather-rhel9@sha256:27b9118cdf3df40bd08e77c513d3e05e208f514f274e5c081836d57546cf63b9
+      operators.openshift.io/must-gather-image: registry.redhat.io/openshift4/ptp-must-gather-rhel9@sha256:783662110703a8b8ec9b2218410f3c9dd3b5a667a762105cfd69d8c2612ce366
       operators.openshift.io/valid-subscription: '["OpenShift Kubernetes Engine", "OpenShift Container Platform", "OpenShift Platform Plus"]'
       operators.operatorframework.io/builder: operator-sdk-v1.36.1-ocp
       operators.operatorframework.io/project_layout: go.kubebuilder.io/v3
@@ -1719,17 +1719,17 @@ properties:
     provider:
       name: Red Hat
 relatedImages:
-- image: registry.redhat.io/openshift4/ose-cloud-event-proxy-rhel9@sha256:544930e906e979298095b11da4cb3891619c111d9529081991f7e5960b907e8c
+- image: registry.redhat.io/openshift4/ose-cloud-event-proxy-rhel9@sha256:7bcc08e29770c38ca04d62c63865cd3641af0884219aa99eb09d5dff5a47f480
   name: ose-cloud-event-proxy-rhel9
-- image: registry.redhat.io/openshift4/ose-kube-rbac-proxy-rhel9@sha256:9df4b9d5a7f058f5b07af6961a0d2f01d46f09611b84aaf673fbdd71e8b9d2e7
+- image: registry.redhat.io/openshift4/ose-kube-rbac-proxy-rhel9@sha256:81e9397482854c839c35e4f7ece79301b8aaebd6573d7a4eb0fd7e05458248ee
   name: ose-kube-rbac-proxy-rhel9
-- image: registry.redhat.io/openshift4/ose-ptp-operator-bundle@sha256:ffedd073a06c5084b1e1561c7e0d1386abde7c8cab04f73ac254311bae32fcd8
+- image: registry.redhat.io/openshift4/ose-ptp-operator-bundle@sha256:9431e197d7bbb8798303141b5c8a2ae80504e33207e3e0eba93acb18ff53cc51
   name: ''
-- image: registry.redhat.io/openshift4/ose-ptp-rhel9-operator@sha256:e097747cd196d34ccf7f6478c02604404ff857af4ff0c957df5eb39c3e97344d
+- image: registry.redhat.io/openshift4/ose-ptp-rhel9-operator@sha256:64c8fc5d1de8d59156721c8a844ddca964df06a1cb362bc6a859f60112139af1
   name: ose-ptp-rhel9-operator
-- image: registry.redhat.io/openshift4/ose-ptp-rhel9@sha256:308902191643d20195a1980f7172a2e7ef7c149489c000e601a50c96e26624cf
+- image: registry.redhat.io/openshift4/ose-ptp-rhel9@sha256:91ce4e8b263120c690fe3773548080f15d825ff5369325dc6732e23f7533ecdb
   name: ose-ptp-rhel9
-- image: registry.redhat.io/openshift4/ptp-must-gather-rhel9@sha256:27b9118cdf3df40bd08e77c513d3e05e208f514f274e5c081836d57546cf63b9
+- image: registry.redhat.io/openshift4/ptp-must-gather-rhel9@sha256:783662110703a8b8ec9b2218410f3c9dd3b5a667a762105cfd69d8c2612ce366
   name: ptp-must-gather-rhel9
 schema: olm.bundle
 ---
@@ -1741,14 +1741,14 @@ name: sriov-network-operator
 schema: olm.package
 ---
 entries:
-- name: sriov-network-operator.v5.0.0
-  skipRange: '>=4.3.0-0 <5.0.0'
+- name: sriov-network-operator.v4.23.0-202612051737
+  skipRange: '>=4.3.0-0 <4.23.0-202612051737'
 name: stable
 package: sriov-network-operator
 schema: olm.channel
 ---
-image: registry.redhat.io/openshift4/ose-sriov-network-operator-bundle@sha256:9cc8f6e9a1663a2aa5506c2f8ba620ba34296a8cbe5105afb65fba6227fa5c13
-name: sriov-network-operator.v5.0.0
+image: registry.redhat.io/openshift4/ose-sriov-network-operator-bundle@sha256:ada37cd2df34290ccdc34b6604c6341bb89f4f6fc32fac0f1dd5ad5070d6218a
+name: sriov-network-operator.v4.23.0-202612051737
 package: sriov-network-operator
 properties:
 - type: olm.gvk
@@ -1789,7 +1789,7 @@ properties:
 - type: olm.package
   value:
     packageName: sriov-network-operator
-    version: 5.0.0
+    version: 4.23.0-202612051737
 - type: olm.csv.metadata
   value:
     annotations:
@@ -1797,7 +1797,7 @@ properties:
       capabilities: Basic Install
       categories: Networking
       certified: 'false'
-      containerImage: registry.redhat.io/openshift4/ose-sriov-network-rhel9-operator@sha256:c2c8407a9d653d3c64c8c16ee6028ac509e1556b485516e714cbdaef20f2d593
+      containerImage: registry.redhat.io/openshift4/ose-sriov-network-rhel9-operator@sha256:2ee05f77b75e9a8ef947a476fad0b909fdb02cb320bd4c82db5b7e99b4e8d860
       createdAt: '2026-07-29T23:48:55Z'
       description: An operator for configuring SR-IOV components and initializing SRIOV network devices in Openshift cluster.
       features.operators.openshift.io/cnf: 'false'
@@ -1810,7 +1810,7 @@ properties:
       features.operators.openshift.io/token-auth-aws: 'false'
       features.operators.openshift.io/token-auth-azure: 'false'
       features.operators.openshift.io/token-auth-gcp: 'false'
-      olm.skipRange: '>=4.3.0-0 <5.0.0'
+      olm.skipRange: '>=4.3.0-0 <4.23.0-202612051737'
       operatorframework.io/cluster-monitoring: 'true'
       operatorframework.io/initialization-resource: "{\n  \"apiVersion\": \"sriovnetwork.openshift.io/v1\",\n  \"kind\": \"SriovOperatorConfig\",\n  \"metadata\": {\n    \"name\": \"default\"\n  },\n  \"spec\": {\n    \"configurationMode\": \"daemon\",\n    \"disableDrain\": false,\n    \"enableInjector\": true,\n    \"enableOperatorWebhook\": true,\n    \"logLevel\": 2,\n    \"featureGates\": {\n        \"resourceInjectorMatchCondition\": true\n    }\n  }\n}"
       operatorframework.io/suggested-namespace: openshift-sriov-network-operator
@@ -1887,27 +1887,27 @@ properties:
     provider:
       name: Red Hat
 relatedImages:
-- image: registry.redhat.io/openshift4/ose-kube-rbac-proxy-rhel9@sha256:9df4b9d5a7f058f5b07af6961a0d2f01d46f09611b84aaf673fbdd71e8b9d2e7
+- image: registry.redhat.io/openshift4/ose-kube-rbac-proxy-rhel9@sha256:81e9397482854c839c35e4f7ece79301b8aaebd6573d7a4eb0fd7e05458248ee
   name: ose-kube-rbac-proxy-rhel9
-- image: registry.redhat.io/openshift4/ose-sriov-dp-admission-controller-rhel9@sha256:91e7c74e4fcb1912938b35f1f5192e8ecf78d209b889e0ab1055a6a8382a54e3
+- image: registry.redhat.io/openshift4/ose-sriov-dp-admission-controller-rhel9@sha256:d2813b13bece1b20c784dc387e801f010cbd193033511481fc54d27a3bf16bd5
   name: ose-sriov-dp-admission-controller-rhel9
-- image: registry.redhat.io/openshift4/ose-sriov-infiniband-cni-rhel9@sha256:849cd8480ebcbafaecb4b93f7363bba3ca42db6fb211deceb4cc1d6c975533fa
+- image: registry.redhat.io/openshift4/ose-sriov-infiniband-cni-rhel9@sha256:4cbbb40d90e5c3b49bc1f1e9f53e3512ced56081b22b10ea6f023fafbd6c4709
   name: ose-sriov-infiniband-cni-rhel9
-- image: registry.redhat.io/openshift4/ose-sriov-network-config-daemon-rhel9@sha256:e40b642d19fdb203f26e185da89ddabaf51588cd2d979304d08a64ff32dd94c6
+- image: registry.redhat.io/openshift4/ose-sriov-network-config-daemon-rhel9@sha256:568b490fdbf62ffeffdb06ccaaf57b7810ad3b4457ea876fece0921003a87e3e
   name: ose-sriov-network-config-daemon-rhel9
-- image: registry.redhat.io/openshift4/ose-sriov-network-device-plugin-rhel9@sha256:dfe2a3bedcfbb0f2dfe775e2f3f2d3a21abe1a8066e616a6d1f4abea60c65208
+- image: registry.redhat.io/openshift4/ose-sriov-network-device-plugin-rhel9@sha256:c2355e6e403ec0787a5a8eece8677672115d81fa16498160adf5b58e8b377b98
   name: ose-sriov-network-device-plugin-rhel9
-- image: registry.redhat.io/openshift4/ose-sriov-network-metrics-exporter-rhel9@sha256:26b8c609a45dc4cf6f244821b30c093be219ea26d592bb8f928f00765f5b5b6c
+- image: registry.redhat.io/openshift4/ose-sriov-network-metrics-exporter-rhel9@sha256:9818f0840f6b9537f95f91df0693b9161864804d6e87ec0e4d6d7dba89fa40d9
   name: ose-sriov-network-metrics-exporter-rhel9
-- image: registry.redhat.io/openshift4/ose-sriov-network-operator-bundle@sha256:9cc8f6e9a1663a2aa5506c2f8ba620ba34296a8cbe5105afb65fba6227fa5c13
+- image: registry.redhat.io/openshift4/ose-sriov-network-operator-bundle@sha256:ada37cd2df34290ccdc34b6604c6341bb89f4f6fc32fac0f1dd5ad5070d6218a
   name: ''
-- image: registry.redhat.io/openshift4/ose-sriov-network-rhel9-operator@sha256:c2c8407a9d653d3c64c8c16ee6028ac509e1556b485516e714cbdaef20f2d593
+- image: registry.redhat.io/openshift4/ose-sriov-network-rhel9-operator@sha256:2ee05f77b75e9a8ef947a476fad0b909fdb02cb320bd4c82db5b7e99b4e8d860
   name: ose-sriov-network-rhel9-operator
-- image: registry.redhat.io/openshift4/ose-sriov-network-webhook-rhel9@sha256:17b426079d0bb903ca5139292e87a9717a0db2a22151cdb50c7f15e4be5933df
+- image: registry.redhat.io/openshift4/ose-sriov-network-webhook-rhel9@sha256:c3a276cfc7b8c0fb1a4f52b01b1fb0d4b8b4fcccbed062e721d96186a48f7b3a
   name: ose-sriov-network-webhook-rhel9
-- image: registry.redhat.io/openshift4/ose-sriov-rdma-cni-rhel9@sha256:9e064b75823f67c539144650ebf470fae8b3e4cc47d0e4535ced38a4905e40e9
+- image: registry.redhat.io/openshift4/ose-sriov-rdma-cni-rhel9@sha256:bcd7a436e5ff8e19134220d0b75ebb8719872aa1cf9a77c39c7189d62c6db7e3
   name: ose-sriov-rdma-cni-rhel9
-- image: registry.redhat.io/openshift4/sriov-cni-rhel9@sha256:c6321b748caa87580f72eb868d907cbe5708c24b2917009b768d1093bd0e2922
+- image: registry.redhat.io/openshift4/sriov-cni-rhel9@sha256:8fb49664ef387962170266df3a6381752e6e5c045caceabd97a51597e0375a24
   name: sriov-cni-rhel9
 schema: olm.bundle
 ---
@@ -1919,14 +1919,14 @@ name: vertical-pod-autoscaler
 schema: olm.package
 ---
 entries:
-- name: vertical-pod-autoscaler.v5.0.0
+- name: vertical-pod-autoscaler.v4.23.0-202612051737
   skipRange: '>=4.5.0 <5.0.0'
 name: stable
 package: vertical-pod-autoscaler
 schema: olm.channel
 ---
-image: registry.redhat.io/openshift4/ose-vertical-pod-autoscaler-operator-bundle@sha256:c03a135d0915eec8eac726ebf748ecfca2b064871c5fc76943618608cba6bd36
-name: vertical-pod-autoscaler.v5.0.0
+image: registry.redhat.io/openshift4/ose-vertical-pod-autoscaler-operator-bundle@sha256:3252e652f4ed8857dba5413696c9c1da99ab783bc78ba209af5a0d5f3eef47e7
+name: vertical-pod-autoscaler.v4.23.0-202612051737
 package: vertical-pod-autoscaler
 properties:
 - type: olm.gvk
@@ -1957,7 +1957,7 @@ properties:
 - type: olm.package
   value:
     packageName: vertical-pod-autoscaler
-    version: 5.0.0
+    version: 4.23.0-202612051737
 - type: olm.csv.metadata
   value:
     annotations:
@@ -1965,7 +1965,7 @@ properties:
       capabilities: Full Lifecycle
       categories: OpenShift Optional
       certifiedLevel: Primed
-      containerImage: registry.redhat.io/openshift4/ose-vertical-pod-autoscaler-rhel9-operator@sha256:90b8798ce4e0511f9d444ee0bad82461c1a29335e91f047e54cc8b3a330c261e
+      containerImage: registry.redhat.io/openshift4/ose-vertical-pod-autoscaler-rhel9-operator@sha256:3fd033d3224471755ae01da0c3535f67c13c26e35d99ea2f2ab43b8edd363390
       createdAt: '2026-06-17T19:14:37Z'
       description: An operator to run the OpenShift Vertical Pod Autoscaler. Vertical Pod Autoscaler (VPA) can be configured to monitor a workload's resource utilization, and then adjust its CPU and memory limits by updating the pod (future) or restarting the pod with updated limits.
       features.operators.openshift.io/cnf: 'false'
@@ -2142,10 +2142,10 @@ properties:
     provider:
       name: Red Hat
 relatedImages:
-- image: registry.redhat.io/openshift4/ose-vertical-pod-autoscaler-operator-bundle@sha256:c03a135d0915eec8eac726ebf748ecfca2b064871c5fc76943618608cba6bd36
+- image: registry.redhat.io/openshift4/ose-vertical-pod-autoscaler-operator-bundle@sha256:3252e652f4ed8857dba5413696c9c1da99ab783bc78ba209af5a0d5f3eef47e7
   name: ''
-- image: registry.redhat.io/openshift4/ose-vertical-pod-autoscaler-rhel9-operator@sha256:90b8798ce4e0511f9d444ee0bad82461c1a29335e91f047e54cc8b3a330c261e
+- image: registry.redhat.io/openshift4/ose-vertical-pod-autoscaler-rhel9-operator@sha256:3fd033d3224471755ae01da0c3535f67c13c26e35d99ea2f2ab43b8edd363390
   name: ose-vertical-pod-autoscaler-rhel9-operator
-- image: registry.redhat.io/openshift4/ose-vertical-pod-autoscaler-rhel9@sha256:65e4147a9c4f3283c68a72144a8660e9db35248b0e85be080d0ec426b752af98
+- image: registry.redhat.io/openshift4/ose-vertical-pod-autoscaler-rhel9@sha256:fba088a547c1f0a250115122889759ac9f9b34c7deaba1be97d5c50be992d7ec
   name: ose-vertical-pod-autoscaler-rhel9
 schema: olm.bundle
