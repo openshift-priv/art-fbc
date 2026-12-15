@@ -20,14 +20,3 @@ COPY --from=builder /tmp/cache /tmp/cache
 # Set FBC-specific label for the location of the FBC root directory
 # in the image
 LABEL operators.operatorframework.io.index.configs.v1=/configs
-ENV __doozer_group=openshift-4.19
-ENV __doozer_key=pf-status-relay-operator
-ENV __doozer_version=4.19.0
-ENV __doozer_release=20261214141028
-ENV __doozer_bundle_nvrs=pf-status-relay-operator-bundle-container-v4.19.0.202612140116.p2.g819a7b2.assembly.stream.el9-1
-LABEL io.openshift.build.source-location=https://github.com/openshift/pf-status-relay-operator
-LABEL io.openshift.build.commit.id=819a7b2ea89a4615accaa4ad1e6ebe2a28e2fb41
-LABEL com.redhat.art.name=pf-status-relay-operator-fbc
-LABEL com.redhat.art.nvr=pf-status-relay-operator-fbc-4.19.0-20261214141028
-LABEL com.redhat.art.bundle.pullspec=registry.redhat.io/openshift4/pf-status-relay-operator-bundle@sha256:4d61fa3da63ffe0f60d03720ef55612cc80f0f17d73e547ddf5b933d6418d136
-LABEL com.redhat.art.private-fixes=false
