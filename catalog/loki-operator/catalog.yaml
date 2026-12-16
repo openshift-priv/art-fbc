@@ -18,9 +18,6 @@ entries:
 - name: loki-operator.v6.6.3
   replaces: loki-operator.v6.6.2
   skipRange: '>=6.2.0-0 <6.6.3'
-- name: loki-operator.v6.6.4
-  replaces: loki-operator.v6.6.3
-  skipRange: '>=6.2.0-0 <6.6.4'
 name: stable-6.6
 package: loki-operator
 schema: olm.channel
@@ -28,6 +25,9 @@ schema: olm.channel
 entries:
 - name: loki-operator.v6.7.0
   skipRange: '>=6.5.0-0 <6.7.0'
+- name: loki-operator.v6.7.1
+  replaces: loki-operator.v6.7.0
+  skipRange: '>=6.5.0-0 <6.7.1'
 name: stable-6.7
 package: loki-operator
 schema: olm.channel
@@ -6985,8 +6985,8 @@ relatedImages:
   name: opa-openshift-rhel9
 schema: olm.bundle
 ---
-image: registry.redhat.io/openshift-logging/loki-operator-bundle@sha256:f3339167a776eb081b12c116a998b41ac27973e01f04a9e43d27e37f19b02160
-name: loki-operator.v6.6.4
+image: registry.redhat.io/openshift-logging/loki-operator-bundle@sha256:e45d22ae29117afde0fb22f47bc63a07d5d3baeca08002458d8d0e53c974e351
+name: loki-operator.v6.7.1
 package: loki-operator
 properties:
 - type: olm.gvk
@@ -7030,20 +7030,20 @@ properties:
     kind: RulerConfig
     version: v1beta1
 - type: olm.maxOpenShiftVersion
-  value: '4.23'
+  value: '5.1'
 - type: olm.package
   value:
     packageName: loki-operator
-    version: 6.6.4
+    version: 6.7.1
 - type: olm.csv.metadata
   value:
     annotations:
-      alm-examples: "[\n  {\n    \"apiVersion\": \"loki.grafana.com/v1\",\n    \"kind\": \"AlertingRule\",\n    \"metadata\": {\n      \"name\": \"alertingrule-sample\"\n    },\n    \"spec\": {\n      \"groups\": [\n        {\n          \"interval\": \"10m\",\n          \"name\": \"alerting-rules-group\",\n          \"rules\": [\n            {\n              \"alert\": \"HighPercentageError\",\n              \"annotations\": {\n                \"description\": \"Application {{ $labels.job }} in namespace example-namespace has an error rate above 5% for more than 10 minutes.\",\n                \"summary\": \"High error rate detected\"\n              },\n              \"expr\": \"sum(rate({app=\\\"foo\\\", env=\\\"production\\\", kubernetes_namespace_name=\\\"example-namespace\\\"} |= \\\"error\\\" [5m])) by (job)\\n  /\\nsum(rate({app=\\\"foo\\\", env=\\\"production\\\", kubernetes_namespace_name=\\\"example-namespace\\\"}[5m])) by (job)\\n  \\u003e 0.05\\n\",\n              \"for\": \"10m\",\n              \"labels\": {\n                \"severity\": \"warning\"\n              }\n            },\n            {\n              \"alert\": \"HttpCredentialsLeaked\",\n              \"annotations\": {\n                \"description\": \"Application {{ $labels.job }} in pod {{ $labels.pod }} is leaking HTTP basic auth credentials in logs.\",\n                \"summary\": \"HTTP credentials leaked in logs\"\n              },\n              \"expr\": \"sum by (cluster, job, pod) (count_over_time({kubernetes_namespace_name=\\\"example-namespace\\\"} |~ \\\"http(s?)://(\\\\\\\\w+):(\\\\\\\\w+)@\\\" [5m]) \\u003e 0)\",\n              \"for\": \"10m\",\n              \"labels\": {\n                \"severity\": \"critical\"\n              }\n            }\n          ]\n        }\n      ],\n      \"tenantID\": \"application\"\n    }\n  },\n  {\n    \"apiVersion\": \"loki.grafana.com/v1\",\n    \"kind\": \"LokiStack\",\n    \"metadata\": {\n      \"name\": \"lokistack-sample\"\n    },\n    \"spec\": {\n      \"size\": \"1x.small\",\n      \"storage\": {\n        \"secret\": {\n          \"name\": \"test\"\n        }\n      },\n      \"storageClassName\": \"standard\"\n    }\n  },\n  {\n    \"apiVersion\": \"loki.grafana.com/v1\",\n    \"kind\": \"RecordingRule\",\n    \"metadata\": {\n      \"name\": \"recordingrule-sample\"\n    },\n    \"spec\": {\n      \"groups\": [\n        {\n          \"interval\": \"10m\",\n          \"name\": \"recording-rules-group\",\n          \"rules\": [\n            {\n              \"expr\": \"sum(rate({container=\\\"myservice\\\"}[10m]))\\n\",\n              \"record\": \"myservice:requests:rate10m\"\n            },\n            {\n              \"expr\": \"sum(rate({container=\\\"otherservice\\\"}[1m]))\\n\",\n              \"record\": \"otherservice:requests:rate1m\"\n            }\n          ]\n        }\n      ],\n      \"tenantID\": \"test-tenant\"\n    }\n  },\n  {\n    \"apiVersion\": \"loki.grafana.com/v1\",\n    \"kind\": \"RulerConfig\",\n    \"metadata\": {\n      \"name\": \"rulerconfig-sample\"\n    },\n    \"spec\": {\n      \"alertmanager\": {\n        \"discovery\": {\n          \"enableSRV\": true,\n          \"refreshInterval\": \"1m\"\n        },\n        \"enableV2\": true,\n        \"endpoints\": [\n          \"http://alertmanager-host1.mycompany.org\",\n          \"http://alertmanager-host2.mycompany.org\"\n        ],\n        \"externalLabels\": {\n          \"environment\": \"production\",\n          \"region\": \"us-east-2\"\n        },\n        \"externalUrl\": \"http://www.mycompany.org/alerts\",\n        \"notificationQueue\": {\n          \"capacity\": 1000,\n          \"forGracePeriod\": \"10m\",\n          \"forOutageTolerance\": \"1h\",\n          \"resendDelay\": \"1m\",\n          \"timeout\": \"30s\"\n        }\n      },\n      \"evaluationInterval\": \"1m\",\n      \"pollInterval\": \"1m\",\n      \"remoteWrite\": {\n        \"client\": {\n          \"authorization\": \"basic\",\n          \"authorizationSecretName\": \"my-secret-resource\",\n          \"name\": \"remote-write-log-metrics\",\n          \"proxyUrl\": \"http://proxy-host.mycompany.org\",\n          \"relabelConfigs\": [\n            {\n              \"action\": \"replace\",\n              \"regex\": \"ALERTS.*\",\n              \"replacement\": \"$1\",\n              \"separator\": \"\",\n              \"sourceLabels\": [\n                \"labelc\",\n                \"labeld\"\n              ],\n              \"targetLabel\": \"labelnew\"\n            }\n          ],\n          \"timeout\": \"30s\",\n          \"url\": \"http://remote-write-host.mycompany.org\"\n        },\n        \"enabled\": true,\n        \"refreshPeriod\": \"10s\"\n      }\n    }\n  }\n]"
+      alm-examples: "[\n  {\n    \"apiVersion\": \"loki.grafana.com/v1\",\n    \"kind\": \"AlertingRule\",\n    \"metadata\": {\n      \"name\": \"alertingrule-sample\"\n    },\n    \"spec\": {\n      \"groups\": [\n        {\n          \"interval\": \"10m\",\n          \"name\": \"alerting-rules-group\",\n          \"rules\": [\n            {\n              \"alert\": \"HighPercentageError\",\n              \"annotations\": {\n                \"description\": \"Application {{ $labels.job }} in namespace example-namespace has an error rate above 5% for more than 10 minutes.\",\n                \"summary\": \"High error rate detected\"\n              },\n              \"expr\": \"sum(rate({app=\\\"foo\\\", env=\\\"production\\\", kubernetes_namespace_name=\\\"example-namespace\\\"} |= \\\"error\\\" [5m])) by (job)\\n  /\\nsum(rate({app=\\\"foo\\\", env=\\\"production\\\", kubernetes_namespace_name=\\\"example-namespace\\\"}[5m])) by (job)\\n  \\u003e 0.05\\n\",\n              \"for\": \"10m\",\n              \"labels\": {\n                \"severity\": \"warning\"\n              }\n            },\n            {\n              \"alert\": \"HttpCredentialsLeaked\",\n              \"annotations\": {\n                \"description\": \"Application {{ $labels.job }} in pod {{ $labels.pod }} is leaking HTTP basic auth credentials in logs.\",\n                \"summary\": \"HTTP credentials leaked in logs\"\n              },\n              \"expr\": \"sum by (cluster, job, pod) (count_over_time({kubernetes_namespace_name=\\\"example-namespace\\\"} |~ \\\"http(s?)://(\\\\\\\\w+):(\\\\\\\\w+)@\\\" [5m]) \\u003e 0)\",\n              \"for\": \"10m\",\n              \"labels\": {\n                \"severity\": \"critical\"\n              }\n            }\n          ]\n        }\n      ],\n      \"tenantID\": \"application\"\n    }\n  },\n  {\n    \"apiVersion\": \"loki.grafana.com/v1\",\n    \"kind\": \"LokiStack\",\n    \"metadata\": {\n      \"name\": \"lokistack-sample\"\n    },\n    \"spec\": {\n      \"size\": \"1x.small\",\n      \"storage\": {\n        \"schemas\": [\n          {\n            \"effectiveDate\": \"2024-01-01\",\n            \"version\": \"v13\"\n          }\n        ],\n        \"secret\": {\n          \"name\": \"test\"\n        }\n      },\n      \"storageClassName\": \"standard\"\n    }\n  },\n  {\n    \"apiVersion\": \"loki.grafana.com/v1\",\n    \"kind\": \"RecordingRule\",\n    \"metadata\": {\n      \"name\": \"recordingrule-sample\"\n    },\n    \"spec\": {\n      \"groups\": [\n        {\n          \"interval\": \"10m\",\n          \"name\": \"recording-rules-group\",\n          \"rules\": [\n            {\n              \"expr\": \"sum(rate({container=\\\"myservice\\\"}[10m]))\\n\",\n              \"record\": \"myservice:requests:rate10m\"\n            },\n            {\n              \"expr\": \"sum(rate({container=\\\"otherservice\\\"}[1m]))\\n\",\n              \"record\": \"otherservice:requests:rate1m\"\n            }\n          ]\n        }\n      ],\n      \"tenantID\": \"test-tenant\"\n    }\n  },\n  {\n    \"apiVersion\": \"loki.grafana.com/v1\",\n    \"kind\": \"RulerConfig\",\n    \"metadata\": {\n      \"name\": \"rulerconfig-sample\"\n    },\n    \"spec\": {\n      \"alertmanager\": {\n        \"discovery\": {\n          \"enableSRV\": true,\n          \"refreshInterval\": \"1m\"\n        },\n        \"enableV2\": true,\n        \"endpoints\": [\n          \"http://alertmanager-host1.mycompany.org\",\n          \"http://alertmanager-host2.mycompany.org\"\n        ],\n        \"externalLabels\": {\n          \"environment\": \"production\",\n          \"region\": \"us-east-2\"\n        },\n        \"externalUrl\": \"http://www.mycompany.org/alerts\",\n        \"notificationQueue\": {\n          \"capacity\": 1000,\n          \"forGracePeriod\": \"10m\",\n          \"forOutageTolerance\": \"1h\",\n          \"resendDelay\": \"1m\",\n          \"timeout\": \"30s\"\n        }\n      },\n      \"evaluationInterval\": \"1m\",\n      \"pollInterval\": \"1m\",\n      \"remoteWrite\": {\n        \"client\": {\n          \"authorization\": \"basic\",\n          \"authorizationSecretName\": \"my-secret-resource\",\n          \"name\": \"remote-write-log-metrics\",\n          \"proxyUrl\": \"http://proxy-host.mycompany.org\",\n          \"relabelConfigs\": [\n            {\n              \"action\": \"replace\",\n              \"regex\": \"ALERTS.*\",\n              \"replacement\": \"$1\",\n              \"separator\": \"\",\n              \"sourceLabels\": [\n                \"labelc\",\n                \"labeld\"\n              ],\n              \"targetLabel\": \"labelnew\"\n            }\n          ],\n          \"timeout\": \"30s\",\n          \"url\": \"http://remote-write-host.mycompany.org\"\n        },\n        \"enabled\": true,\n        \"refreshPeriod\": \"10s\"\n      }\n    }\n  }\n]"
       capabilities: Full Lifecycle
       categories: OpenShift Optional, Logging & Tracing, Observability
       certified: 'false'
-      containerImage: registry.redhat.io/openshift-logging/loki-rhel9-operator@sha256:8b5a5bd33c336196792eec05f2a4bb96c79bf61603a18ca540f0fd3cb4d7cd77
-      createdAt: '2026-06-30T11:12:06Z'
+      containerImage: registry.redhat.io/openshift-logging/loki-rhel9-operator@sha256:2185896f3b54d886cdd41ecab134088e8a1d29d34d0b5a046cfaa7f93310e8a0
+      createdAt: '2026-10-20T17:47:06Z'
       description: "The Loki Operator for OCP provides a means for configuring and managing a Loki stack for cluster logging.\n## Prerequisites and Requirements\n### Loki Operator Namespace\nThe Loki Operator must be deployed to the global operator group namespace `openshift-operators-redhat`.\n### Memory Considerations\nLoki is a memory intensive application.  The initial\nset of OCP nodes may not be large enough to support the Loki stack.  Additional OCP nodes must be added\nto the OCP cluster if you desire to run with the recommended (or better) memory.\n"
       features.operators.openshift.io/disconnected: 'true'
       features.operators.openshift.io/fips-compliant: 'true'
@@ -7052,7 +7052,7 @@ properties:
       features.operators.openshift.io/token-auth-aws: 'true'
       features.operators.openshift.io/token-auth-azure: 'true'
       features.operators.openshift.io/token-auth-gcp: 'true'
-      olm.skipRange: '>=6.2.0-0 <6.6.4'
+      olm.skipRange: '>=6.5.0-0 <6.7.1'
       operatorframework.io/cluster-monitoring: 'true'
       operatorframework.io/suggested-namespace: openshift-operators-redhat
       operators.openshift.io/valid-subscription: '["OpenShift Kubernetes Engine", "OpenShift Container Platform", "OpenShift Platform Plus"]'
@@ -8353,7 +8353,7 @@ properties:
       operatorframework.io/arch.s390x: supported
     links:
     - name: Loki Operator
-      url: https://github.com/grafana/loki
+      url: https://github.com/grafana-community/loki-operator
     maintainers:
     - email: team-logging@redhat.com
       name: Red Hat, AOS Logging
@@ -8362,16 +8362,16 @@ properties:
     provider:
       name: Red Hat
 relatedImages:
-- image: registry.redhat.io/openshift-logging/loki-operator-bundle@sha256:f3339167a776eb081b12c116a998b41ac27973e01f04a9e43d27e37f19b02160
-  name: ''
-- image: registry.redhat.io/openshift-logging/logging-loki-rhel9@sha256:6ff8abd9b99f3aeafd01b1940cd16533fab8aac0054b91a236026f07a6231e49
+- image: registry.redhat.io/openshift-logging/logging-loki-rhel9@sha256:29e8688db33f5c9003fce85a67d24a2acef132a004d45b9ed627aa0c019615ee
   name: logging-loki-rhel9
-- image: registry.redhat.io/openshift-logging/loki-rhel9-operator@sha256:8b5a5bd33c336196792eec05f2a4bb96c79bf61603a18ca540f0fd3cb4d7cd77
+- image: registry.redhat.io/openshift-logging/loki-operator-bundle@sha256:e45d22ae29117afde0fb22f47bc63a07d5d3baeca08002458d8d0e53c974e351
+  name: ''
+- image: registry.redhat.io/openshift-logging/loki-rhel9-operator@sha256:2185896f3b54d886cdd41ecab134088e8a1d29d34d0b5a046cfaa7f93310e8a0
   name: loki-rhel9-operator
-- image: registry.redhat.io/openshift-logging/loki-rhel9-operator@sha256:8b5a5bd33c336196792eec05f2a4bb96c79bf61603a18ca540f0fd3cb4d7cd77
+- image: registry.redhat.io/openshift-logging/loki-rhel9-operator@sha256:2185896f3b54d886cdd41ecab134088e8a1d29d34d0b5a046cfaa7f93310e8a0
   name: loki-rhel9-operator-1
-- image: registry.redhat.io/openshift-logging/lokistack-gateway-rhel9@sha256:5af0c4e4118fc3b614d552e96e74449cba94b8a19044beac66f610acd9bb45f1
+- image: registry.redhat.io/openshift-logging/lokistack-gateway-rhel9@sha256:86fa147861389736be61e00ea8d9924803920b954e8cbf321b69d790755902f5
   name: lokistack-gateway-rhel9
-- image: registry.redhat.io/openshift-logging/opa-openshift-rhel9@sha256:3e96134a93c85a16af1297a4a13384a35223ee5f6db54e338b1f644d01e887f3
+- image: registry.redhat.io/openshift-logging/opa-openshift-rhel9@sha256:4c6e187a951668d1668d8b711e5b6d27106e1724b0ec14f919e3fc7431e9c420
   name: opa-openshift-rhel9
 schema: olm.bundle
