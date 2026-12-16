@@ -36,6 +36,9 @@ entries:
   skipRange: '>=2.17.0-0 <5.0.1'
   skips:
   - advanced-cluster-management.v5.0.0
+- name: advanced-cluster-management.v5.0.2
+  replaces: advanced-cluster-management.v5.0.1
+  skipRange: '>=2.17.0-0 <5.0.2'
 name: release-5.0
 package: advanced-cluster-management
 schema: olm.channel
@@ -48,6 +51,9 @@ entries:
   skipRange: '>=2.17.0-0 <5.0.1'
   skips:
   - advanced-cluster-management.v5.0.0
+- name: advanced-cluster-management.v5.0.2
+  replaces: advanced-cluster-management.v5.0.1
+  skipRange: '>=2.17.0-0 <5.0.2'
 name: stable-5.0
 package: advanced-cluster-management
 schema: olm.channel
@@ -2101,5 +2107,240 @@ relatedImages:
 - image: registry.redhat.io/rhel9/memcached@sha256:d13b0ecbbb4b0159ab6e4ce20ead70b3c3d94b3d34b1d9101a9cb6289cecf125
   name: memcached
 - image: registry.redhat.io/rhel9/postgresql-16@sha256:cf20f6229c5c1cc4cd65be6636b5b06620ba9adb844dfbe080fa7a50605ecd52
+  name: postgresql-16
+schema: olm.bundle
+---
+image: registry.redhat.io/rhacm2/acm-operator-bundle@sha256:3571bb564ddaf8007c79160b5aa7d1d4275191537f484a06aa29eb39b27b1d94
+name: advanced-cluster-management.v5.0.2
+package: advanced-cluster-management
+properties:
+- type: olm.gvk
+  value:
+    group: operator.open-cluster-management.io
+    kind: MultiClusterHub
+    version: v1
+- type: olm.maxOpenShiftVersion
+  value: '5.1'
+- type: olm.package
+  value:
+    packageName: advanced-cluster-management
+    version: 5.0.2
+- type: olm.csv.metadata
+  value:
+    annotations:
+      alm-examples: '[{"apiVersion": "operator.open-cluster-management.io/v1", "kind": "MultiClusterHub", "metadata": {"name": "multiclusterhub", "namespace": "open-cluster-management"}, "spec": {}}]'
+      capabilities: Seamless Upgrades
+      categories: Integration & Delivery
+      certified: 'true'
+      createdAt: '2026-09-17T12:27:09Z'
+      description: Advanced provisioning and management of OpenShift and Kubernetes clusters
+      features.operators.openshift.io/cnf: 'false'
+      features.operators.openshift.io/cni: 'false'
+      features.operators.openshift.io/csi: 'false'
+      features.operators.openshift.io/disconnected: 'true'
+      features.operators.openshift.io/fips-compliant: 'true'
+      features.operators.openshift.io/proxy-aware: 'true'
+      features.operators.openshift.io/tls-profiles: 'false'
+      features.operators.openshift.io/token-auth-aws: 'false'
+      features.operators.openshift.io/token-auth-azure: 'false'
+      features.operators.openshift.io/token-auth-gcp: 'false'
+      olm.properties: '[{"type": "olm.maxOpenShiftVersion", "value": "5.1"}]'
+      olm.skipRange: '>=2.17.0-0 <5.0.2'
+      operatorframework.io/initialization-resource: '{"apiVersion":"operator.open-cluster-management.io/v1", "kind":"MultiClusterHub","metadata":{"name":"multiclusterhub","namespace":"open-cluster-management"}, "spec": {}}'
+      operatorframework.io/suggested-namespace: open-cluster-management
+      operators.openshift.io/infrastructure-features: '["disconnected", "proxy-aware", "fips"]'
+      operators.openshift.io/must-gather-image: registry.redhat.io/rhacm2/acm-must-gather-rhel9@sha256:bc3b6c810e3c9f2f90d949119168e7fe6b205109d8f595e7f5492eeae7a5f075
+      operators.openshift.io/valid-subscription: '["OpenShift Platform Plus", "Red Hat Advanced Cluster Management for Kubernetes"]'
+      repository: https://github.com/open-cluster-management/multiclusterhub-operator
+      support: Red Hat
+    apiServiceDefinitions: {}
+    crdDescriptions:
+      owned:
+      - description: "MulticlusterHub defines the configuration\nfor an instance of a multicluster hub, a central point for managing multiple\nKubernetes-based clusters. The deployment of multicluster hub components\nis determined based on the configuration that is defined in this resource."
+        displayName: MultiClusterHub
+        kind: MultiClusterHub
+        name: multiclusterhubs.operator.open-cluster-management.io
+        specDescriptors:
+        - description: 'Specifies deployment replication for improved availability. Options are: Basic and High (default)'
+          displayName: Availability Configuration
+          path: availabilityConfig
+          x-descriptors:
+          - urn:alm:descriptor:com.tectonic.ui:advanced
+          - urn:alm:descriptor:com.tectonic.ui:select:High
+          - urn:alm:descriptor:com.tectonic.ui:select:Basic
+        - description: Disable automatic import of the hub cluster as a managed cluster
+          displayName: Disable Hub Self Management
+          path: disableHubSelfManagement
+          x-descriptors:
+          - urn:alm:descriptor:com.tectonic.ui:advanced
+          - urn:alm:descriptor:com.tectonic.ui:booleanSwitch
+        - description: Disable automatic update of ClusterImageSets
+          displayName: Disable Update ClusterImageSets
+          path: disableUpdateClusterImageSets
+          x-descriptors:
+          - urn:alm:descriptor:com.tectonic.ui:advanced
+          - urn:alm:descriptor:com.tectonic.ui:booleanSwitch
+        - description: Override pull secret for accessing MultiClusterHub operand and endpoint images
+          displayName: Image Pull Secret
+          path: imagePullSecret
+          x-descriptors:
+          - urn:alm:descriptor:io.kubernetes:Secret
+          - urn:alm:descriptor:com.tectonic.ui:advanced
+        - description: The name of the local-cluster resource
+          displayName: Local Cluster Name
+          path: localClusterName
+          x-descriptors:
+          - urn:alm:descriptor:io.kubernetes:text
+          - urn:alm:descriptor:com.tectonic.ui:advanced
+        - description: NetworkPolicies configures NetworkPolicy deployment for ACM components
+          displayName: NetworkPolicies Configuration
+          path: networkPolicies
+          x-descriptors:
+          - urn:alm:descriptor:com.tectonic.ui:advanced
+        - description: Developer Overrides
+          displayName: Developer Overrides
+          path: overrides
+          x-descriptors:
+          - urn:alm:descriptor:com.tectonic.ui:hidden
+        - description: 'Provides optional configuration for components, the list of which can be found here: https://github.com/stolostron/multiclusterhub-operator/tree/main/docs/available-components.md'
+          displayName: Component Configuration
+          path: overrides.components
+          x-descriptors:
+          - urn:alm:descriptor:com.tectonic.ui:hidden
+        version: v1
+    description: "Red Hat Advanced Cluster Management for Kubernetes provides the multicluster hub, a central management console for managing multiple Kubernetes-based clusters across data centers, public clouds, and private clouds. You can use the hub to create Red Hat OpenShift Container Platform clusters on selected providers, or import existing Kubernetes-based clusters. After the clusters are managed, you can set compliance requirements to ensure that the clusters maintain the specified security requirements. You can also deploy business applications across your clusters.\n\n## How to install\nUse of this Red Hat product requires a licensing and subscription agreement.\n\nInstall the Red Hat Advanced Cluster Management for Kubernetes operator by following instructions presented when you click the `Install` button. After installing the operator, create an instance of the `MultiClusterHub` resource to install the hub.\n\nNote that if you will be using the hub to manage non-OpenShift 4.x clusters, you will need to create a Kubernetes `Secret` resource containing your OpenShift pull secret and specify this `Secret` in the `MultiClusterHub` resource, as described in the install documentation.\n### Special considerations for disconnected network environments\nIf you are installing Red Hat Advanced Cluster Management for Kubernetes in a disconnected network environment, there are some special install and upgrade requirements.\n#### Include multicluster engine for Kubernetes in mirrored catalog\nInstalling an OLM operator in a disconnected network environment involves the use of a local mirrored operator catalog and image registry. Red Hat Advanced Cluster Management for Kubernetes requires (and automatically installs) the multicluster engine for Kuberenetes operator so this operator package is needed in your local mirrored operator catalog in addition to the one for Red Hat Advanced Cluster Management for Kubernetes.\n\nif you are using a full mirror of the Red Hat operators catalog, no special action is needed when creating the mirror catalog.\n\nIf you are using a filtered (rather than full) mirror of the OLM catalog, be sure to include both the `advanced-cluster-management` **and** `multicluster-engine` packages in your mirrored catalog when creating it.\n#### Add annotation to MultiClusterHub resource\nIf you are installing or upgrading to a Red Hat Advanced Cluster Management for Kubernetes release prior to release 2.7, an `mce-subscription-spec` annotation is required in the instance of the `MultiClusterHub` resource you create to set up your hub. This annotation identifies the catalog source for your local mirrored operator catalog and is required when installing releases prior to release 2.7 regardless of whether your local mirrored operator catalog is a full mirror or a filtered one.\n\nThe `mce-subscription-spec` annotation is not usually needed, and thus can usually be omitted, when installing or upgrading to release 2.7 or a later release. Starting with release 2.7, the Red Hat Advanced Cluster Management for Kubernetes operator is able to automatically determine the catalog source to use in typical scenarios.\n\nThe following is an example of the `mce-subscription-spec` annotation:\n\n```\n apiVersion: operator.open-cluster-management.io/v1\n kind: MultiClusterHub\n metadata:\n \tannotations:\n \t\tinstaller.open-cluster-management.io/mce-subscription-spec: '{\"source\": \"my-catalog-source\"}'\n spec: {}\n\n```\n\nReplace `my-catalog-source` with the name of your catalog source.\n\nIf you are creating the `MultiClusterHub` resource using the OperatorHub UI, switch to the YAML view for the resource in order to insert the annotation.\n### Where to find more installation information\nYou can find additional installation guidance in the [install documentation](https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/install/index). "
+    displayName: Advanced Cluster Management for Kubernetes
+    installModes:
+    - supported: true
+      type: OwnNamespace
+    - supported: false
+      type: SingleNamespace
+    - supported: false
+      type: MultiNamespace
+    - supported: true
+      type: AllNamespaces
+    keywords:
+    - acm
+    - advanced-cluster-management
+    - install
+    - multiclusterhub
+    - rhacm
+    labels:
+      operatorframework.io/arch.amd64: supported
+      operatorframework.io/arch.arm64: supported
+      operatorframework.io/arch.ppc64le: supported
+      operatorframework.io/arch.s390x: supported
+      operatorframework.io/os.linux: supported
+    links:
+    - name: Documentation
+      url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/
+    maintainers:
+    - email: acm-contact@redhat.com
+      name: Red Hat
+    maturity: stable
+    provider:
+      name: Red Hat
+relatedImages:
+- image: registry.redhat.io/rhacm2/acm-operator-bundle@sha256:3571bb564ddaf8007c79160b5aa7d1d4275191537f484a06aa29eb39b27b1d94
+  name: ''
+- image: registry.redhat.io/openshift5/ose-configmap-reloader-rhel9@sha256:7d41837658cca3ad4de5af847a702bd89ab62c1cb5b9f81858a0a0e183314933
+  name: ose-configmap-reloader-rhel9
+- image: registry.redhat.io/rhacm2/acm-cli-rhel9@sha256:01de0c72221030af5facb49940020bdabbae726d04e9996537430431cb12601b
+  name: acm-cli-rhel9
+- image: registry.redhat.io/rhacm2/acm-governance-policy-addon-controller-rhel9@sha256:e194bba0c58dbf6c9b7e59567df238d186d5d2be6603375c73fbe7628e595a2a
+  name: acm-governance-policy-addon-controller-rhel9
+- image: registry.redhat.io/rhacm2/acm-governance-policy-framework-addon-rhel9@sha256:eb8b536f54ce105fb41677323795dd30b35abcfdf507fdcbb882f922ecbe4efd
+  name: acm-governance-policy-framework-addon-rhel9
+- image: registry.redhat.io/rhacm2/acm-grafana-rhel9@sha256:0a01523fe22def5f00f629ea5c53a0c0b3018d8f2e88c270634f5b148ea7bc2d
+  name: acm-grafana-rhel9
+- image: registry.redhat.io/rhacm2/acm-multicluster-observability-addon-rhel9@sha256:7e631112f4a6ac291e322c2ab329ce114d727e84737d116f2f2968c626c7468f
+  name: acm-multicluster-observability-addon-rhel9
+- image: registry.redhat.io/rhacm2/acm-must-gather-rhel9@sha256:bc3b6c810e3c9f2f90d949119168e7fe6b205109d8f595e7f5492eeae7a5f075
+  name: acm-must-gather-rhel9
+- image: registry.redhat.io/rhacm2/acm-prometheus-config-reloader-rhel9@sha256:c162c87d5d45c33cb56fc791621c96648313a631316c25f6061b2020c09cafa3
+  name: acm-prometheus-config-reloader-rhel9
+- image: registry.redhat.io/rhacm2/acm-prometheus-rhel9@sha256:f40aea05cb155f6d538229c94ccff35e293fe7cec59b49d698ed3eece97b3e1f
+  name: acm-prometheus-rhel9
+- image: registry.redhat.io/rhacm2/acm-search-indexer-rhel9@sha256:589a2e224421716575e81a079521f44ddd98d651d5d81965a71fb8d12d75e4ce
+  name: acm-search-indexer-rhel9
+- image: registry.redhat.io/rhacm2/acm-search-v2-api-rhel9@sha256:de171f0a904c0248ec49816e71e34995b12628fc525d776cdc8e869a8e2c2f6e
+  name: acm-search-v2-api-rhel9
+- image: registry.redhat.io/rhacm2/acm-search-v2-rhel9@sha256:39c061ac8e10b1af2c5cddbad1aedb7a86052a20780cf785ca97a2153a4f9b56
+  name: acm-search-v2-rhel9
+- image: registry.redhat.io/rhacm2/acm-siteconfig-rhel9@sha256:dc3dca9c1188af6de684570a2e827e4f2b5ee06d1ba174a62c7935fb9b371105
+  name: acm-siteconfig-rhel9
+- image: registry.redhat.io/rhacm2/acm-volsync-addon-controller-rhel9@sha256:7565ff4f6c1bd31807725fd8adfa1739188be90df2f32cc39a8da21e1ea575ae
+  name: acm-volsync-addon-controller-rhel9
+- image: registry.redhat.io/rhacm2/cert-policy-controller-rhel9@sha256:9b7631c982c7a44de7d27a06521e9ceb103fcda258a817fed81cda165b6aa160
+  name: cert-policy-controller-rhel9
+- image: registry.redhat.io/rhacm2/cluster-backup-rhel9-operator@sha256:56e126e4e8c2da899b7cf5fb7a441a991a2246ff6adbe073f226939a0bbdba78
+  name: cluster-backup-rhel9-operator
+- image: registry.redhat.io/rhacm2/config-policy-controller-rhel9@sha256:1caa6a7dcff4d456779689e3a7b711fbd72f8cb4747aa6da801c54bdf96cbea9
+  name: config-policy-controller-rhel9
+- image: registry.redhat.io/rhacm2/console-rhel9@sha256:b6ecf27fb9130b269f3e3dc7872b49a659875690f8b0520b9895e292bb274f10
+  name: console-rhel9
+- image: registry.redhat.io/rhacm2/endpoint-monitoring-rhel9-operator@sha256:7561724f252e5553bf7923024856055d5eeede07fe5b16c9acddd26a7dfd2cd3
+  name: endpoint-monitoring-rhel9-operator
+- image: registry.redhat.io/rhacm2/governance-policy-propagator-rhel9@sha256:157612a9f35ecf429bc1649a3d0100001a5fc7976ae21ec804c11fef826e9438
+  name: governance-policy-propagator-rhel9
+- image: registry.redhat.io/rhacm2/grafana-dashboard-loader-rhel9@sha256:bdaabcdd170aab585a6f35c9e56c353a11bd436359f15cd7c875312b6c00eb88
+  name: grafana-dashboard-loader-rhel9
+- image: registry.redhat.io/rhacm2/insights-client-rhel9@sha256:c1750f2bca98707e380f2a5bb73a2d946270dff5a65cd8b01ef4793c67362ebe
+  name: insights-client-rhel9
+- image: registry.redhat.io/rhacm2/insights-metrics-rhel9@sha256:f20f27b807538a5c02a2c8a7283a4971112f70bddb630b132ad083db92ef6528
+  name: insights-metrics-rhel9
+- image: registry.redhat.io/rhacm2/klusterlet-addon-controller-rhel9@sha256:2e347b2b09833d79f56d871559f06faa670cf2664b9bd00a23bddfab34aa9ad2
+  name: klusterlet-addon-controller-rhel9
+- image: registry.redhat.io/rhacm2/kube-rbac-proxy-rhel9@sha256:13157823e4a53635983d118248e33e0104b96a174570f6648e56f9b771cbc5ac
+  name: kube-rbac-proxy-rhel9
+- image: registry.redhat.io/rhacm2/kube-state-metrics-rhel9@sha256:a683af667be13e14060b4ee7ab8f9fd56726c03955023b0de1da5750498d40c8
+  name: kube-state-metrics-rhel9
+- image: registry.redhat.io/rhacm2/memcached-exporter-rhel9@sha256:f46362df0d411e63732cd6cd96f3698beb749905f44c20f8ae8d61f37a367038
+  name: memcached-exporter-rhel9
+- image: registry.redhat.io/rhacm2/metrics-collector-rhel9@sha256:1e5cb3d4fcf1b1709ed75d797b8889ece61f3ca12b8d831fcba24d78788f1ec7
+  name: metrics-collector-rhel9
+- image: registry.redhat.io/rhacm2/mtv-integrations-rhel9@sha256:7c8f26f399526aefe0bc5f89ac0017b99ee1d5e7d07b15a5a3c0567399c5de72
+  name: mtv-integrations-rhel9
+- image: registry.redhat.io/rhacm2/multicloud-integrations-rhel9@sha256:f7f3d2b407a585d3c9404e200f1130fcea3a8490177c64f6b5c841ec5faa2f03
+  name: multicloud-integrations-rhel9
+- image: registry.redhat.io/rhacm2/multicluster-observability-rhel9-operator@sha256:b7c972af35c21b35e9b29aafd79020f61e2bba431c9abffdbd9712f1dca02638
+  name: multicluster-observability-rhel9-operator
+- image: registry.redhat.io/rhacm2/multicluster-operators-application-rhel9@sha256:36c79054dae34e41194a7395b75667abe33f6d7b20baa26b14c2a5fd17fd9a96
+  name: multicluster-operators-application-rhel9
+- image: registry.redhat.io/rhacm2/multicluster-operators-channel-rhel9@sha256:e2e9b635e5d142eba98a10a565bbda68ff069a6264d49a2db08f1dc3cea09348
+  name: multicluster-operators-channel-rhel9
+- image: registry.redhat.io/rhacm2/multicluster-operators-subscription-rhel9@sha256:c81713d5d3d408b668406f679d4d7e1e8f9c9a699625035d70b6900b83181373
+  name: multicluster-operators-subscription-rhel9
+- image: registry.redhat.io/rhacm2/multicluster-role-assignment-rhel9@sha256:79a5feec870bb8cf661693ea44ee14c1d9306e087fdde2b74991db0a6d7525fc
+  name: multicluster-role-assignment-rhel9
+- image: registry.redhat.io/rhacm2/multiclusterhub-rhel9@sha256:97d5db0f7634fc7fda6ce6feb72e438a6adfccd8ece4b81cfe60cf0e4099f7a9
+  name: multiclusterhub-rhel9
+- image: registry.redhat.io/rhacm2/node-exporter-rhel9@sha256:99d2ca37619fcfb6fff6ee1ac31a1670dca42b8b273ccc6b7ea8f55ba679124f
+  name: node-exporter-rhel9
+- image: registry.redhat.io/rhacm2/obo-prometheus-rhel9-operator@sha256:7d9b9c3dab274a49f8f8f26e9bcba18cc6f61d753d37163d2faa47ad108830d0
+  name: obo-prometheus-rhel9-operator
+- image: registry.redhat.io/rhacm2/observatorium-rhel9-operator@sha256:2250a26a3cc3d1791b91e5ffb179498267bea36c8cbae7a8717bfddcf238cfc6
+  name: observatorium-rhel9-operator
+- image: registry.redhat.io/rhacm2/observatorium-rhel9@sha256:97bcdad0fc5efedcd5d838b23cbf9078a329064f75f4ad6dafee2bfd9d08b718
+  name: observatorium-rhel9
+- image: registry.redhat.io/rhacm2/prometheus-alertmanager-rhel9@sha256:aabf53101d053a700d74130bb961ec741b8e0131e5a6f78eed4b1907b10dbb9d
+  name: prometheus-alertmanager-rhel9
+- image: registry.redhat.io/rhacm2/prometheus-rhel9@sha256:fb6736017b186c223662dfe496ef5eb0f6abf0575fcd4c890520e4c81f9047d5
+  name: prometheus-rhel9
+- image: registry.redhat.io/rhacm2/rbac-query-proxy-rhel9@sha256:0045df28b1a0dfb44708be6fdd0863a32572124822d9c69d8f33e660e50b5463
+  name: rbac-query-proxy-rhel9
+- image: registry.redhat.io/rhacm2/search-collector-rhel9@sha256:d55ba05edd96ab945110a77d2281d1013cbdd83fcfc6ddcebfbeb62ef5c56707
+  name: search-collector-rhel9
+- image: registry.redhat.io/rhacm2/submariner-addon-rhel9@sha256:f4c355c69d5ce2b21d9b6877ade33730dd110af9fd4b95f21e9dea2fbd6b7dae
+  name: submariner-addon-rhel9
+- image: registry.redhat.io/rhacm2/thanos-receive-controller-rhel9@sha256:bab969ae262a975af7e5da7f588f8893400fdd255692ca8d26d9335f8d8209d3
+  name: thanos-receive-controller-rhel9
+- image: registry.redhat.io/rhacm2/thanos-rhel9@sha256:c29fb062bd042ca3e608b985605ac7044337ef0151c0f1d7b144e296afee8ac3
+  name: thanos-rhel9
+- image: registry.redhat.io/rhacm2/volsync-rhel9@sha256:06b477dc36aa9cc59f566cc533258c52283e7dd005e2efc6e9895284f406411e
+  name: volsync-rhel9
+- image: registry.redhat.io/rhel9/memcached@sha256:10be7a0e6c1561153df48ea019ee854c2b9770568e1d0ff468373bf53173cbb6
+  name: memcached
+- image: registry.redhat.io/rhel9/postgresql-16@sha256:3cc433f12b2d3d608330c76414677a884b924e71b72689222bda5a31528658cd
   name: postgresql-16
 schema: olm.bundle
