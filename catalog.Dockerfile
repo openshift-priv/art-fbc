@@ -20,3 +20,14 @@ COPY --from=builder /tmp/cache /tmp/cache
 # Set FBC-specific label for the location of the FBC root directory
 # in the image
 LABEL operators.operatorframework.io.index.configs.v1=/configs
+ENV __doozer_group=oadp-1.6
+ENV __doozer_key=oadp-operator
+ENV __doozer_version=1.6.3
+ENV __doozer_release=20261217195112.ocp4.22
+ENV __doozer_bundle_nvrs=oadp-operator-metadata-container-1.6.3.202612171611.p2.gcee15b8.assembly.stream.el9-1
+LABEL io.openshift.build.source-location=https://github.com/openshift/oadp-operator
+LABEL io.openshift.build.commit.id=cee15b85b0cff251c2688c953a0e6e87c7d51dcf
+LABEL com.redhat.art.name=oadp-operator-fbc
+LABEL com.redhat.art.nvr=oadp-operator-fbc-1.6.3-20261217195112.ocp4.22
+LABEL com.redhat.art.bundle.pullspec=registry.redhat.io/oadp/oadp-operator-bundle@sha256:a1bd5c0886a25c2dcb719066c5ff3d6eef8cbccb199787a37b22af6ddc920401
+LABEL com.redhat.art.private-fixes=false
