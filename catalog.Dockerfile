@@ -20,3 +20,14 @@ COPY --from=builder /tmp/cache /tmp/cache
 # Set FBC-specific label for the location of the FBC root directory
 # in the image
 LABEL operators.operatorframework.io.index.configs.v1=/configs
+ENV __doozer_group=logging-6.7
+ENV __doozer_key=loki-operator
+ENV __doozer_version=6.7.2
+ENV __doozer_release=20261218072228.ocp5.0
+ENV __doozer_bundle_nvrs=loki-rhel9-operator-metadata-container-6.7.2.202612180537.p2.gecfddd4.assembly.stream.el9-1
+LABEL io.openshift.build.source-location=https://github.com/openshift/loki-operator
+LABEL io.openshift.build.commit.id=ecfddd4d42a6bd7d244d1d562f6d7d35b65821ae
+LABEL com.redhat.art.name=loki-operator-fbc
+LABEL com.redhat.art.nvr=loki-operator-fbc-6.7.2-20261218072228.ocp5.0
+LABEL com.redhat.art.bundle.pullspec=registry.redhat.io/openshift-logging/loki-operator-bundle@sha256:2f01ae095079b14af483c7f66b71e609bee49c96973d55fef1409ebda92e5e7c
+LABEL com.redhat.art.private-fixes=false
