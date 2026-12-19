@@ -20,3 +20,14 @@ COPY --from=builder /tmp/cache /tmp/cache
 # Set FBC-specific label for the location of the FBC root directory
 # in the image
 LABEL operators.operatorframework.io.index.configs.v1=/configs
+ENV __doozer_group=logging-6.0
+ENV __doozer_key=cluster-logging-operator
+ENV __doozer_version=6.0.20
+ENV __doozer_release=20261219174206.ocp4.14
+ENV __doozer_bundle_nvrs=ose-cluster-logging-operator-metadata-container-6.0.20.202612191613.p2.gbc6cbfc.assembly.stream.el9-1
+LABEL io.openshift.build.source-location=https://github.com/openshift/cluster-logging-operator
+LABEL io.openshift.build.commit.id=bc6cbfc7b2cc10bb6aff236b9c9be220dbaa8a91
+LABEL com.redhat.art.name=cluster-logging-operator-fbc
+LABEL com.redhat.art.nvr=cluster-logging-operator-fbc-6.0.20-20261219174206.ocp4.14
+LABEL com.redhat.art.bundle.pullspec=registry.redhat.io/openshift-logging/cluster-logging-operator-bundle@sha256:dd0856216ef09fb4f83c96aca7be37d0755082a9ead6ac1e57216c90fd5812a7
+LABEL com.redhat.art.private-fixes=false
