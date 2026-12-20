@@ -20,14 +20,3 @@ COPY --from=builder /tmp/cache /tmp/cache
 # Set FBC-specific label for the location of the FBC root directory
 # in the image
 LABEL operators.operatorframework.io.index.configs.v1=/configs
-ENV __doozer_group=cert-manager-1.20
-ENV __doozer_key=cert-manager-operator
-ENV __doozer_version=1.20.0
-ENV __doozer_release=20261217170940.ocp4.22
-ENV __doozer_bundle_nvrs=cert-manager-operator-metadata-container-1.20.0.202612171407.p2.g3320376.assembly.stream.el9-1
-LABEL io.openshift.build.source-location=https://github.com/openshift/cert-manager-operator
-LABEL io.openshift.build.commit.id=3320376f27003f7af2c7184666562e001c434e73
-LABEL com.redhat.art.name=cert-manager-operator-fbc
-LABEL com.redhat.art.nvr=cert-manager-operator-fbc-1.20.0-20261217170940.ocp4.22
-LABEL com.redhat.art.bundle.pullspec=registry.redhat.io/cert-manager/cert-manager-operator-bundle@sha256:7de2998050b168e7474e5b7f2b5af17d9b8a8ec57aa23839a6fbf5827888297f
-LABEL com.redhat.art.private-fixes=false
