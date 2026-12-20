@@ -20,14 +20,3 @@ COPY --from=builder /tmp/cache /tmp/cache
 # Set FBC-specific label for the location of the FBC root directory
 # in the image
 LABEL operators.operatorframework.io.index.configs.v1=/configs
-ENV __doozer_group=openshift-4.20
-ENV __doozer_key=ose-support-log-gather-operator
-ENV __doozer_version=4.20.0
-ENV __doozer_release=20261220065748
-ENV __doozer_bundle_nvrs=ose-support-log-gather-operator-bundle-container-v4.20.0.202612171123.p2.g9bd9428.assembly.stream.el9-1
-LABEL io.openshift.build.source-location=https://github.com/openshift/must-gather-operator
-LABEL io.openshift.build.commit.id=9bd9428e2668bc3639ba54c74b749074d1a9e021
-LABEL com.redhat.art.name=ose-support-log-gather-operator-fbc
-LABEL com.redhat.art.nvr=ose-support-log-gather-operator-fbc-4.20.0-20261220065748
-LABEL com.redhat.art.bundle.pullspec=registry.redhat.io/openshift4/ose-support-log-gather-operator-bundle@sha256:fa067ccd25e70cd1151144ba5cf7939c7ee2f235ec8da5bf96c923e5d9ab5824
-LABEL com.redhat.art.private-fixes=false
