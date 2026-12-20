@@ -20,14 +20,3 @@ COPY --from=builder /tmp/cache /tmp/cache
 # Set FBC-specific label for the location of the FBC root directory
 # in the image
 LABEL operators.operatorframework.io.index.configs.v1=/configs
-ENV __doozer_group=rhosdt-0.163
-ENV __doozer_key=opentelemetry-operator
-ENV __doozer_version=0.163.0
-ENV __doozer_release=20261220000707.ocp4.17
-ENV __doozer_bundle_nvrs=opentelemetry-operator-bundle-container-0.163.0.202612192307.p2.g996765a.assembly.stream.el9-1
-LABEL io.openshift.build.source-location=https://github.com/openshift/open-telemetry-opentelemetry-operator
-LABEL io.openshift.build.commit.id=996765a7d4729f799435bc919137a167a8c2b12a
-LABEL com.redhat.art.name=opentelemetry-operator-fbc
-LABEL com.redhat.art.nvr=opentelemetry-operator-fbc-0.163.0-20261220000707.ocp4.17
-LABEL com.redhat.art.bundle.pullspec=registry.redhat.io/rhosdt/opentelemetry-operator-bundle@sha256:3d287b94844222e789f875ce5b8a19c417513147dc25c53f4bf7e58780429f91
-LABEL com.redhat.art.private-fixes=false
