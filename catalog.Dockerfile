@@ -20,14 +20,3 @@ COPY --from=builder /tmp/cache /tmp/cache
 # Set FBC-specific label for the location of the FBC root directory
 # in the image
 LABEL operators.operatorframework.io.index.configs.v1=/configs
-ENV __doozer_group=acm-2.14
-ENV __doozer_key=multiclusterhub-operator
-ENV __doozer_version=2.14.8
-ENV __doozer_release=20261218021048.ocp4.20
-ENV __doozer_bundle_nvrs=acm-multiclusterhub-operator-metadata-container-2.14.8.202612180015.p2.g43812ae.assembly.stream.el9-1
-LABEL io.openshift.build.source-location=https://github.com/stolostron/multiclusterhub-operator
-LABEL io.openshift.build.commit.id=43812ae6e655135a79e455ab6a6787467e3a4367
-LABEL com.redhat.art.name=multiclusterhub-operator-fbc
-LABEL com.redhat.art.nvr=multiclusterhub-operator-fbc-2.14.8-20261218021048.ocp4.20
-LABEL com.redhat.art.bundle.pullspec=registry.redhat.io/rhacm2/acm-operator-bundle@sha256:dab0adfa4d781137af5301e49291b341501295291bd8388fcd148c8e18d88e6e
-LABEL com.redhat.art.private-fixes=false
