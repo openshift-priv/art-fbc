@@ -20,14 +20,3 @@ COPY --from=builder /tmp/cache /tmp/cache
 # Set FBC-specific label for the location of the FBC root directory
 # in the image
 LABEL operators.operatorframework.io.index.configs.v1=/configs
-ENV __doozer_group=openshift-5.1
-ENV __doozer_key=openshift-kubernetes-nmstate-operator
-ENV __doozer_version=5.1.0
-ENV __doozer_release=20261218192131
-ENV __doozer_bundle_nvrs=ose-kubernetes-nmstate-operator-bundle-container-v5.1.0.202612181425.p2.g3ac28f8.assembly.stream.el9-1
-LABEL io.openshift.build.source-location=https://github.com/openshift/kubernetes-nmstate
-LABEL io.openshift.build.commit.id=3ac28f8efc21db38d26aeb18ab0d3c4e7d18f3da
-LABEL com.redhat.art.name=openshift-kubernetes-nmstate-operator-fbc
-LABEL com.redhat.art.nvr=openshift-kubernetes-nmstate-operator-fbc-5.1.0-20261218192131
-LABEL com.redhat.art.bundle.pullspec=registry.redhat.io/openshift5/kubernetes-nmstate-operator-bundle@sha256:ae9dc7a9a8b375dbf8d251d53418b64fbad0448874a65ab17272643c6ec37fbe
-LABEL com.redhat.art.private-fixes=false
