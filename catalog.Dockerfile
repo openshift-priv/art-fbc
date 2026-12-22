@@ -20,14 +20,3 @@ COPY --from=builder /tmp/cache /tmp/cache
 # Set FBC-specific label for the location of the FBC root directory
 # in the image
 LABEL operators.operatorframework.io.index.configs.v1=/configs
-ENV __doozer_group=openshift-5.2
-ENV __doozer_key=sriov-network-operator
-ENV __doozer_version=5.2.0
-ENV __doozer_release=20261218185801
-ENV __doozer_bundle_nvrs=sriov-network-operator-metadata-container-v5.2.0.202612181225.p2.gadc8d8a.assembly.stream.el9-1
-LABEL io.openshift.build.source-location=https://github.com/openshift/sriov-network-operator
-LABEL io.openshift.build.commit.id=adc8d8ab37e22e1803d49a90eedfc80204934a26
-LABEL com.redhat.art.name=sriov-network-operator-fbc
-LABEL com.redhat.art.nvr=sriov-network-operator-fbc-5.2.0-20261218185801
-LABEL com.redhat.art.bundle.pullspec=registry.redhat.io/openshift5/ose-sriov-network-operator-bundle@sha256:c96622846182aecea555cbf32fc5b0f7f102f0a04be5e11706f89a3d45dca7be
-LABEL com.redhat.art.private-fixes=false
