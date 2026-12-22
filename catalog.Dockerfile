@@ -20,14 +20,3 @@ COPY --from=builder /tmp/cache /tmp/cache
 # Set FBC-specific label for the location of the FBC root directory
 # in the image
 LABEL operators.operatorframework.io.index.configs.v1=/configs
-ENV __doozer_group=openshift-4.18
-ENV __doozer_key=ose-smb-csi-driver-operator
-ENV __doozer_version=4.18.0
-ENV __doozer_release=20261215184051
-ENV __doozer_bundle_nvrs=ose-smb-csi-driver-operator-bundle-container-v4.18.0.202612150920.p2.g70f031a.assembly.stream.el9-1
-LABEL io.openshift.build.source-location=https://github.com/openshift/csi-operator
-LABEL io.openshift.build.commit.id=70f031a01e1976ef1f1ac69b581191943a08dfa0
-LABEL com.redhat.art.name=ose-smb-csi-driver-operator-fbc
-LABEL com.redhat.art.nvr=ose-smb-csi-driver-operator-fbc-4.18.0-20261215184051
-LABEL com.redhat.art.bundle.pullspec=registry.redhat.io/openshift4/ose-smb-csi-driver-operator-bundle@sha256:a147ed1dfbc4a6e64d87d1d1b6d993a0e0536434d8ffa27da5c5de6d32a1a4ef
-LABEL com.redhat.art.private-fixes=false
