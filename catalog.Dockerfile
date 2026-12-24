@@ -20,14 +20,3 @@ COPY --from=builder /tmp/cache /tmp/cache
 # Set FBC-specific label for the location of the FBC root directory
 # in the image
 LABEL operators.operatorframework.io.index.configs.v1=/configs
-ENV __doozer_group=openshift-4.21
-ENV __doozer_key=ose-metallb-operator
-ENV __doozer_version=4.21.0
-ENV __doozer_release=20261224050332
-ENV __doozer_bundle_nvrs=ose-metallb-operator-bundle-container-v4.21.0.202612240159.p2.g00716c0.assembly.stream.el9-1
-LABEL io.openshift.build.source-location=https://github.com/openshift/metallb-operator
-LABEL io.openshift.build.commit.id=00716c0ad2949ceb23e6ca6464c098000eabd44f
-LABEL com.redhat.art.name=ose-metallb-operator-fbc
-LABEL com.redhat.art.nvr=ose-metallb-operator-fbc-4.21.0-20261224050332
-LABEL com.redhat.art.bundle.pullspec=registry.redhat.io/openshift4/ose-metallb-operator-bundle@sha256:5f2562ee9576b94d88f83d138162fea6b53282447464eec1f3dfd504dd2bda0c
-LABEL com.redhat.art.private-fixes=false
