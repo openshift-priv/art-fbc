@@ -20,3 +20,14 @@ COPY --from=builder /tmp/cache /tmp/cache
 # Set FBC-specific label for the location of the FBC root directory
 # in the image
 LABEL operators.operatorframework.io.index.configs.v1=/configs
+ENV __doozer_group=openshift-4.22
+ENV __doozer_key=cluster-nfd-operator
+ENV __doozer_version=4.22.0
+ENV __doozer_release=20261224222428
+ENV __doozer_bundle_nvrs=cluster-nfd-operator-metadata-container-v4.22.0.202612240543.p2.g95d0877.assembly.stream.el9-1
+LABEL io.openshift.build.source-location=https://github.com/openshift/cluster-nfd-operator
+LABEL io.openshift.build.commit.id=95d0877f1075b297fa53300fac90a4bbcb1228d6
+LABEL com.redhat.art.name=cluster-nfd-operator-fbc
+LABEL com.redhat.art.nvr=cluster-nfd-operator-fbc-4.22.0-20261224222428
+LABEL com.redhat.art.bundle.pullspec=registry.redhat.io/openshift4/ose-cluster-nfd-operator-bundle@sha256:a81c991f3d8a6a43b46afe9540092c6583b045f7cf9da9b9dbe11bb97abd7621
+LABEL com.redhat.art.private-fixes=false
