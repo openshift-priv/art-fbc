@@ -20,14 +20,3 @@ COPY --from=builder /tmp/cache /tmp/cache
 # Set FBC-specific label for the location of the FBC root directory
 # in the image
 LABEL operators.operatorframework.io.index.configs.v1=/configs
-ENV __doozer_group=mta-8.3
-ENV __doozer_key=mta-operator
-ENV __doozer_version=8.3.0
-ENV __doozer_release=20261225084859.ocp4.21
-ENV __doozer_bundle_nvrs=mta-operator-metadata-container-8.3.0.202612250707.p2.gac64d79.assembly.stream.el9-1
-LABEL io.openshift.build.source-location=https://github.com/migtools/mta-operator
-LABEL io.openshift.build.commit.id=ac64d7963f2c5382d56cc565a81387e162ac9eb2
-LABEL com.redhat.art.name=mta-operator-fbc
-LABEL com.redhat.art.nvr=mta-operator-fbc-8.3.0-20261225084859.ocp4.21
-LABEL com.redhat.art.bundle.pullspec=registry.redhat.io/mta/mta-operator-bundle@sha256:bf915d261e855f52e05b7c52334caf12a6f83186e8edeb5e2fafd4571a07d988
-LABEL com.redhat.art.private-fixes=false
