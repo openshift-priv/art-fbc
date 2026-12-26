@@ -20,14 +20,3 @@ COPY --from=builder /tmp/cache /tmp/cache
 # Set FBC-specific label for the location of the FBC root directory
 # in the image
 LABEL operators.operatorframework.io.index.configs.v1=/configs
-ENV __doozer_group=kueue-1.4
-ENV __doozer_key=kueue-operator
-ENV __doozer_version=1.4.5
-ENV __doozer_release=20261226045746.ocp4.23
-ENV __doozer_bundle_nvrs=kueue-operator-metadata-container-1.4.5.202612260408.p2.g5600b17.assembly.stream.el9-1
-LABEL io.openshift.build.source-location=https://github.com/openshift/kueue-operator
-LABEL io.openshift.build.commit.id=5600b1793c59ee22d92f8ccb1238584e2bda59aa
-LABEL com.redhat.art.name=kueue-operator-fbc
-LABEL com.redhat.art.nvr=kueue-operator-fbc-1.4.5-20261226045746.ocp4.23
-LABEL com.redhat.art.bundle.pullspec=registry.redhat.io/kueue/kueue-operator-bundle@sha256:66e478001615180cf443d5df7eeba069e1fd07c562c107534b7295fc95be194e
-LABEL com.redhat.art.private-fixes=false
