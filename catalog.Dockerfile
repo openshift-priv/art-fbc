@@ -20,3 +20,14 @@ COPY --from=builder /tmp/cache /tmp/cache
 # Set FBC-specific label for the location of the FBC root directory
 # in the image
 LABEL operators.operatorframework.io.index.configs.v1=/configs
+ENV __doozer_group=coo-1.5
+ENV __doozer_key=cluster-observability-operator
+ENV __doozer_version=1.5.8
+ENV __doozer_release=20261226060904.ocp4.12
+ENV __doozer_bundle_nvrs=cluster-observability-operator-bundle-container-1.5.8.202612260008.p2.ged22115.assembly.stream.el9-1
+LABEL io.openshift.build.source-location=https://github.com/rhobs/observability-operator
+LABEL io.openshift.build.commit.id=ed22115dcef978ec965d26407d01009d5feabf88
+LABEL com.redhat.art.name=cluster-observability-operator-fbc
+LABEL com.redhat.art.nvr=cluster-observability-operator-fbc-1.5.8-20261226060904.ocp4.12
+LABEL com.redhat.art.bundle.pullspec=registry.redhat.io/cluster-observability-operator/cluster-observability-operator-bundle@sha256:f4182d5c5ed58ebca0dbf11c02e42291c68f6931bfb6333bbaede6a2a7c58eb9
+LABEL com.redhat.art.private-fixes=false
